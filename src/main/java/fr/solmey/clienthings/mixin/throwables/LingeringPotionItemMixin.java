@@ -4,7 +4,7 @@ import fr.solmey.clienthings.config.JsonConfig;
 import fr.solmey.clienthings.util.Entities;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.thrown.ThrownThrownPotionEntity;
+import net.minecraft.entity.thrown.ThrownPotionEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.LingeringPotionItem;
 import net.minecraft.util.Hand;
