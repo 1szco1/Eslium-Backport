@@ -54,7 +54,9 @@ public class AnchorHandler {
         // 3. Clear adjacent glowstone blocks to prevent placement blockage (Walksy optimization)
         if (JsonConfig.config != null && JsonConfig.config.anchors != null && Boolean.TRUE.equals(JsonConfig.config.anchors.clientExplosion)) {
             // Walksy/AnchorOptimizer: don't fake an explosion through an entity.
-            if (world.getEntitiesByClass(Entity.class, new Box(pos), entity -> true).isEmpty()) {
+            final boolean[] empty = {true};
+            world.getEntityLookup().forEachIntersects(new Box(pos), e -> empty[0] = false);
+            if (empty[0]) {
                 destroyAdjacentGlowstone(world, pos);
             }
         }

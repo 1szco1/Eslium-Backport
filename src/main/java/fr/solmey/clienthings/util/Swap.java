@@ -19,7 +19,7 @@ public class Swap {
             client.interactionManager.clickSlot(
                 player.playerScreenHandler.syncId,
                 slot,
-                player.inventory.selectedSlot,
+                player.getInventory().selectedSlot,
                 SlotActionType.SWAP,
                 player
             );

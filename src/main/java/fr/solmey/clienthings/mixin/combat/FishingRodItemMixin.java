@@ -26,7 +26,7 @@ public class FishingRodItemMixin {
                     FishingBobberEntity bobber = new FishingBobberEntity(user, world, 0, 0);
 
                     int fakeId = Entities.getNextFakeId();
-                    bobber.setEntityId(fakeId);
+                    bobber.setId(fakeId);
                     ((ClientWorld) world).addEntity(fakeId, bobber);
                     Entities.set(System.currentTimeMillis(), bobber, bobber, Entities.FAKE);
                 }

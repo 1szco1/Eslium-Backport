@@ -39,10 +39,10 @@ public class InteractionManager {
         }
 
         for (Entity entity : anticheatBypassEntities) {
-            int id = entity.getEntityId();
+            int id = entity.getId();
             if (ids.contains(id) && clientLevel.getEntityById(id) == null) {
                 clientLevel.addEntity(id, entity);
-                entity.removed = false;
+                entity.isRemoved() = false;
             }
         }
         anticheatBypassEntities.clear();
@@ -60,7 +60,7 @@ public class InteractionManager {
                 Entity entity = clientLevel.getEntityById(((EntitySpawnS2CPacket) packet).getId());
                 if (entity != null && !anticheatBypassEntities.contains(entity)) {
                     anticheatBypassEntities.add(entity);
-                    clientLevel.removeEntity(entity.getEntityId());
+                    clientLevel.removeEntity(entity.getId());
                 }
             }
         }

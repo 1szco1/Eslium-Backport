@@ -24,7 +24,7 @@ public class CrystalHandler {
         if (client == null || client.player == null) return false;
         if (!(crystal.world instanceof ClientWorld)) return false;
         if (crystal.world != client.player.world) return false;
-        if (crystal.removed || !crystal.isAlive()) return false;
+        if (crystal.isRemoved() || !crystal.isAlive()) return false;
         if (!(amount > 0.0F)) return false;
 
         if (JsonConfig.config == null || JsonConfig.config.crystals == null) return false;
@@ -74,7 +74,7 @@ public class CrystalHandler {
         if (resync > 0) {
             HIDDEN.put(entity, resync);
         } else {
-            entity.remove();
+            entity.remove(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
         }
     }
 
@@ -95,13 +95,13 @@ public class CrystalHandler {
             while (it.hasNext()) {
                 Map.Entry<Entity, Integer> entry = it.next();
                 Entity entity = entry.getKey();
-                if (entity.removed || !entity.isAlive() || entity.world != client.world) {
-                    it.remove();
+                if (entity.isRemoved() || !entity.isAlive() || entity.world != client.world) {
+                    it.remove(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
                     continue;
                 }
                 int remaining = entry.getValue() - 1;
                 if (remaining <= 0) {
-                    it.remove();
+                    it.remove(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
                 } else {
                     entry.setValue(remaining);
                 }
@@ -121,12 +121,12 @@ public class CrystalHandler {
             while (it.hasNext()) {
                 Map.Entry<Entity, Long> entry = it.next();
                 Entity entity = entry.getKey();
-                if (entity.removed || !entity.isAlive() || entity.world != client.world) {
-                    it.remove();
+                if (entity.isRemoved() || !entity.isAlive() || entity.world != client.world) {
+                    it.remove(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
                     continue;
                 }
                 if (entry.getValue() - now > 0L) continue;
-                it.remove();
+                it.remove(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
                 removeOrHide(entity, resync);
             }
         }

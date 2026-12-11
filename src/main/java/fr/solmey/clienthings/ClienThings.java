@@ -22,7 +22,7 @@ public class ClienThings implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openConfigKey.wasPressed()) {
-                client.openScreen(ConfigGui.create(client.currentScreen));
+                client.setScreen(ConfigGui.create(client.currentScreen));
             }
         });
 

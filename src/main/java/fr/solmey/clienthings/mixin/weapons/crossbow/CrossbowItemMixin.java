@@ -35,10 +35,10 @@ public class CrossbowItemMixin {
                 }
 
                 // In 1.16.5, use setProperties instead of setVelocity
-                proj.setProperties(player, player.pitch, player.yaw, 0.0F, speed, divergence);
+                proj.setProperties(player, player.getPitch(), player.getYaw(), 0.0F, speed, divergence);
 
                 int fakeId = Entities.getNextFakeId();
-                proj.setEntityId(fakeId);
+                proj.setId(fakeId);
                 ((ClientWorld) world).addEntity(fakeId, proj);
                 Entities.set(System.currentTimeMillis(), proj, proj, Entities.FAKE);
             }

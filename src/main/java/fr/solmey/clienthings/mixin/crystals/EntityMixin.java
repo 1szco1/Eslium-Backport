@@ -20,7 +20,7 @@ public abstract class EntityMixin {
     private void onGetBoundingBox(CallbackInfoReturnable<Box> cir) {
         Entity entity = (Entity) (Object) this;
         if (entity instanceof EndCrystalEntity && entity.world != null && entity.world.isClient()) {
-            if (entity.removed || Entities.has(entity, Entities.TO_DESTROY) || CrystalHandler.isHidden(entity)) {
+            if (entity.isRemoved() || Entities.has(entity, Entities.TO_DESTROY) || CrystalHandler.isHidden(entity)) {
                 cir.setReturnValue(EMPTY_BOX);
             }
         }

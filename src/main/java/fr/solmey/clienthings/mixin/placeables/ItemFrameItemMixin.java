@@ -28,7 +28,7 @@ public class ItemFrameItemMixin {
                     ItemFrameEntity frame = new ItemFrameEntity(context.getWorld(), context.getBlockPos().offset(side), side);
 
                     int fakeId = Entities.getNextFakeId();
-                    frame.setEntityId(fakeId);
+                    frame.setId(fakeId);
                     ((ClientWorld) context.getWorld()).addEntity(fakeId, frame);
                     Entities.set(System.currentTimeMillis(), frame, frame, Entities.FAKE);
                 }

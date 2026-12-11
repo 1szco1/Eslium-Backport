@@ -40,12 +40,13 @@ public abstract class EndCrystalItemMixin {
                     double d = blockPos2.getX();
                     double e = blockPos2.getY();
                     double f = blockPos2.getZ();
-                    List<Entity> list = world.getOtherEntities(null, new Box(d, e, f, d + 1.0, e + 2.0, f + 1.0));
+                    List<Entity> list = new java.util.ArrayList<>();
+                    world.getEntityLookup().forEachIntersects(new Box(d, e, f, d + 1.0, e + 2.0, f + 1.0), list::add);
                     boolean hasObstacle = false;
                     for (Entity entity : list) {
                         // Skip crystals that have been destroyed, are pending destruction or are
                         // temporarily hidden during rapid spam
-                        if (entity instanceof EndCrystalEntity && (entity.removed || !entity.isAlive() || Entities.has(entity, Entities.TO_DESTROY) || CrystalHandler.isHidden(entity))) {
+                        if (entity instanceof EndCrystalEntity && (entity.isRemoved() || !entity.isAlive() || Entities.has(entity, Entities.TO_DESTROY) || CrystalHandler.isHidden(entity))) {
                             continue;
                         }
                         hasObstacle = true;
@@ -59,8 +60,8 @@ public abstract class EndCrystalItemMixin {
                         EndCrystalEntity initialEndCrystalEntity = new EndCrystalEntity(world, d + 0.5, e, f + 0.5);
                         initialEndCrystalEntity.setShowBottom(false);
                         int fakeId = Entities.getNextFakeId();
-                        endCrystalEntity.setEntityId(fakeId);
-                        initialEndCrystalEntity.setEntityId(fakeId);
+                        endCrystalEntity.setId(fakeId);
+                        initialEndCrystalEntity.setId(fakeId);
                         ((ClientWorld)world).addEntity(fakeId, endCrystalEntity);
                         Entities.set(System.currentTimeMillis(), endCrystalEntity, initialEndCrystalEntity, Entities.FAKE);
                     }

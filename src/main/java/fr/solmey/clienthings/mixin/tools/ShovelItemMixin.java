@@ -20,7 +20,7 @@ public class ShovelItemMixin {
             if (cir.getReturnValue() == ActionResult.SUCCESS && context.getWorld() instanceof ClientWorld) {
                 BlockState state = context.getWorld().getBlockState(context.getBlockPos());
                 if (state.getBlock() == Blocks.GRASS_BLOCK || state.getBlock() == Blocks.DIRT) {
-                    ((ClientWorld) context.getWorld()).setBlockState(context.getBlockPos(), Blocks.GRASS_PATH.getDefaultState());
+                    ((ClientWorld) context.getWorld()).setBlockState(context.getBlockPos(), Blocks.DIRT_PATH.getDefaultState());
                 }
             }
         }

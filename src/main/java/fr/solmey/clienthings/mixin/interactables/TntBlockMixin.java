@@ -25,7 +25,7 @@ public class TntBlockMixin {
             if (world.isClient && world instanceof ClientWorld) {
                 // Predict TNT ignition
                 TntEntity tnt = new TntEntity(world, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player);
-                ((ClientWorld) world).addEntity(tnt.getEntityId(), tnt);
+                ((ClientWorld) world).addEntity(tnt.getId(), tnt);
             }
         }
     }

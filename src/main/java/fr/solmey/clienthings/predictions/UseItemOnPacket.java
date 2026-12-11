@@ -67,7 +67,7 @@ public class UseItemOnPacket {
                     hand,
                     blockHit
                 );
-                if (player.abilities.creativeMode) {
+                if (player.getAbilities().creativeMode) {
                     int count = itemStack.getCount();
                     itemStack.useOnBlock(context);
                     itemStack.setCount(count);

@@ -24,10 +24,10 @@ public class ExperienceBottleItemMixin {
                 ItemStack stack = user.getStackInHand(hand);
                 ExperienceBottleEntity bottle = new ExperienceBottleEntity(world, user);
                 bottle.setItem(stack);
-                bottle.setProperties(user, user.pitch, user.yaw, -20.0F, 0.7F, 1.0F);
+                bottle.setProperties(user, user.getPitch(), user.getYaw(), -20.0F, 0.7F, 1.0F);
 
                 int fakeId = Entities.getNextFakeId();
-                bottle.setEntityId(fakeId);
+                bottle.setId(fakeId);
                 ((ClientWorld) world).addEntity(fakeId, bottle);
                 Entities.set(System.currentTimeMillis(), bottle, bottle, Entities.FAKE);
             }

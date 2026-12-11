@@ -34,10 +34,10 @@ public class SpawnEggItemMixin {
                     Entity entity = type.create(world);
                     if (entity != null) {
                         entity.updatePosition(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
-                        entity.yaw = user.yaw;
+                        entity.setYaw(user.getYaw());
 
                         int fakeId = Entities.getNextFakeId();
-                        entity.setEntityId(fakeId);
+                        entity.setId(fakeId);
                         ((ClientWorld) world).addEntity(fakeId, entity);
                         Entities.set(System.currentTimeMillis(), entity, entity, Entities.FAKE);
                     }

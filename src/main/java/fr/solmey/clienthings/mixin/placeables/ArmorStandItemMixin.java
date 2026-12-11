@@ -19,10 +19,10 @@ public class ArmorStandItemMixin {
         if (JsonConfig.config.placeables.enabled && JsonConfig.shouldWork(JsonConfig.config.placeables.servers)) {
             if (cir.getReturnValue() == ActionResult.SUCCESS && context.getWorld() instanceof ClientWorld) {
                 ArmorStandEntity armorStand = new ArmorStandEntity(context.getWorld(), context.getHitPos().x, context.getHitPos().y, context.getHitPos().z);
-                armorStand.yaw = context.getPlayerYaw();
+                armorStand.setYaw(context.getPlayerYaw());
 
                 int fakeId = Entities.getNextFakeId();
-                armorStand.setEntityId(fakeId);
+                armorStand.setId(fakeId);
                 ((ClientWorld) context.getWorld()).addEntity(fakeId, armorStand);
                 Entities.set(System.currentTimeMillis(), armorStand, armorStand, Entities.FAKE);
             }

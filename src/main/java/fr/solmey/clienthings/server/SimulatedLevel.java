@@ -35,15 +35,15 @@ public class SimulatedLevel {
     }
 
     public static void addEntity(ClientWorld clientWorld, Entity entity) {
-        entity.setEntityId(newEntityId());
+        entity.setId(newEntityId());
         newEntities.add(entity);
 
-        clientWorld.addEntity(entity.getEntityId(), entity);
+        clientWorld.addEntity(entity.getId(), entity);
     }
 
     public static void tick(ClientWorld clientWorld) { // Tick server level
         for (Entity entity : newEntities) {
-            clientWorld.removeEntity(entity.getEntityId());
+            clientWorld.removeEntity(entity.getId());
 
             final List<Packet<?>> packets = new ArrayList<>();
             sendPairingData(entity, new Consumer<Packet<?>>() {
@@ -64,14 +64,14 @@ public class SimulatedLevel {
     private static void sendPairingData(Entity entity, Consumer<Packet<?>> broadcast) { // From ServerEntity.java
         Packet<?> packet = getAddEntityPacket(entity);
         broadcast.accept(packet);
-        broadcast.accept(new EntityTrackerUpdateS2CPacket(entity.getEntityId(), entity.getDataTracker(), true));
+        broadcast.accept(new EntityTrackerUpdateS2CPacket(entity.getId(), entity.getDataTracker(), true));
 
         if (entity instanceof LivingEntity) {
             LivingEntity livingEntity = (LivingEntity) entity;
 
             Collection<EntityAttributeInstance> attributes = livingEntity.getAttributes().getAttributesToSend();
             if (!attributes.isEmpty()) {
-                broadcast.accept(new EntityAttributesS2CPacket(entity.getEntityId(), attributes));
+                broadcast.accept(new EntityAttributesS2CPacket(entity.getId(), attributes));
             }
 
             List<Pair<EquipmentSlot, ItemStack>> slots = Lists.newArrayList();
@@ -84,7 +84,7 @@ public class SimulatedLevel {
             }
 
             if (!slots.isEmpty()) {
-                broadcast.accept(new EntityEquipmentUpdateS2CPacket(entity.getEntityId(), slots));
+                broadcast.accept(new EntityEquipmentUpdateS2CPacket(entity.getId(), slots));
             }
         }
 
@@ -101,13 +101,13 @@ public class SimulatedLevel {
 
     private static Packet<?> getAddEntityPacket(Entity entity) {
         return new EntitySpawnS2CPacket(
-            entity.getEntityId(),
+            entity.getId(),
             entity.getUuid(),
             entity.getX(),
             entity.getY(),
             entity.getZ(),
-            entity.pitch,
-            entity.yaw,
+            entity.getPitch(),
+            entity.getYaw(),
             entity.getType(),
             0,
             entity.getVelocity()

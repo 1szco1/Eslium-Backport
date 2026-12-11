@@ -23,9 +23,9 @@ public class TridentItemMixin {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
                 TridentEntity trident = new TridentEntity(world, user, stack);
-                trident.setProperties(user, user.pitch, user.yaw, 0.0F, 2.5F, 1.0F);
+                trident.setProperties(user, user.getPitch(), user.getYaw(), 0.0F, 2.5F, 1.0F);
 
-                ((ClientWorld)world).addEntity(trident.getEntityId(), trident);
+                ((ClientWorld)world).addEntity(trident.getId(), trident);
                 Entities.set(System.currentTimeMillis(), trident, trident, Entities.FAKE);
             }
         }

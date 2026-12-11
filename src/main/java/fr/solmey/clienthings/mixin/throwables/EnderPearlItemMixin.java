@@ -24,10 +24,10 @@ public class EnderPearlItemMixin {
                 ItemStack stack = user.getStackInHand(hand);
                 EnderPearlEntity pearl = new EnderPearlEntity(world, user);
                 pearl.setItem(stack);
-                pearl.setProperties(user, user.pitch, user.yaw, 0.0F, 1.5F, 1.0F);
+                pearl.setProperties(user, user.getPitch(), user.getYaw(), 0.0F, 1.5F, 1.0F);
 
                 int fakeId = Entities.getNextFakeId();
-                pearl.setEntityId(fakeId);
+                pearl.setId(fakeId);
                 ((ClientWorld) world).addEntity(fakeId, pearl);
                 Entities.set(System.currentTimeMillis(), pearl, pearl, Entities.FAKE);
             }

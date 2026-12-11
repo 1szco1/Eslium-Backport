@@ -24,10 +24,10 @@ public class LingeringPotionItemMixin {
                 ItemStack stack = user.getStackInHand(hand);
                 PotionEntity potion = new PotionEntity(world, user);
                 potion.setItem(stack);
-                potion.setProperties(user, user.pitch, user.yaw, -20.0F, 0.5F, 1.0F);
+                potion.setProperties(user, user.getPitch(), user.getYaw(), -20.0F, 0.5F, 1.0F);
 
                 int fakeId = Entities.getNextFakeId();
-                potion.setEntityId(fakeId);
+                potion.setId(fakeId);
                 ((ClientWorld) world).addEntity(fakeId, potion);
                 Entities.set(System.currentTimeMillis(), potion, potion, Entities.FAKE);
             }

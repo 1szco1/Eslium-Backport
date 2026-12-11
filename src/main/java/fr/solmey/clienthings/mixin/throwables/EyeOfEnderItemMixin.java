@@ -28,7 +28,7 @@ public class EyeOfEnderItemMixin {
                 eye.initTargetPos(pos);
 
                 int fakeId = Entities.getNextFakeId();
-                eye.setEntityId(fakeId);
+                eye.setId(fakeId);
                 ((ClientWorld) world).addEntity(fakeId, eye);
                 Entities.set(System.currentTimeMillis(), eye, eye, Entities.FAKE);
             }

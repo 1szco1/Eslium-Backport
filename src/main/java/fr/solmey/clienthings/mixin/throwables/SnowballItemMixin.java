@@ -24,10 +24,10 @@ public class SnowballItemMixin {
                 ItemStack stack = user.getStackInHand(hand);
                 SnowballEntity snowball = new SnowballEntity(world, user);
                 snowball.setItem(stack);
-                snowball.setProperties(user, user.pitch, user.yaw, 0.0F, 1.5F, 1.0F);
+                snowball.setProperties(user, user.getPitch(), user.getYaw(), 0.0F, 1.5F, 1.0F);
 
                 int fakeId = Entities.getNextFakeId();
-                snowball.setEntityId(fakeId);
+                snowball.setId(fakeId);
                 ((ClientWorld) world).addEntity(fakeId, snowball);
                 Entities.set(System.currentTimeMillis(), snowball, snowball, Entities.FAKE);
             }

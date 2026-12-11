@@ -34,7 +34,7 @@ public class Rollback {
             if (entity instanceof EndCrystalEntity && realEntity instanceof EndCrystalEntity) {
                 ((EndCrystalEntity) realEntity).endCrystalAge = ((EndCrystalEntity) entity).endCrystalAge;
             }
-            clientLevel.removeEntity(clientboundAddEntityPacket.getId());
+            clientLevel.removeEntity(clientboundAddEntityPacket.getId(), net.minecraft.entity.Entity.RemovalReason.DISCARDED);
         }
     }
 
