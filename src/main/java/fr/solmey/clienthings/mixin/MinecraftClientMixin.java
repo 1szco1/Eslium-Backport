@@ -133,7 +133,7 @@ public class MinecraftClientMixin {
             long timestamp = entry.getKey();
 
             if (MixinMode.lastTimestamp > timestamp + MSPT * 2) {
-                iterator.remove(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
+                iterator.remove();
             }
         }
     }

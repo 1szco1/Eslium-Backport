@@ -96,12 +96,12 @@ public class CrystalHandler {
                 Map.Entry<Entity, Integer> entry = it.next();
                 Entity entity = entry.getKey();
                 if (entity.isRemoved() || !entity.isAlive() || entity.world != client.world) {
-                    it.remove(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
+                    it.remove();
                     continue;
                 }
                 int remaining = entry.getValue() - 1;
                 if (remaining <= 0) {
-                    it.remove(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
+                    it.remove();
                 } else {
                     entry.setValue(remaining);
                 }
@@ -122,11 +122,11 @@ public class CrystalHandler {
                 Map.Entry<Entity, Long> entry = it.next();
                 Entity entity = entry.getKey();
                 if (entity.isRemoved() || !entity.isAlive() || entity.world != client.world) {
-                    it.remove(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
+                    it.remove();
                     continue;
                 }
                 if (entry.getValue() - now > 0L) continue;
-                it.remove(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
+                it.remove();
                 removeOrHide(entity, resync);
             }
         }

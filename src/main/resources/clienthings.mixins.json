@@ -6,6 +6,7 @@
   "client": [
     "ClientConnectionMixin",
     "MinecraftClientMixin",
+    "entity.EntityAccessor",
     "anticheat.ClientWorldMixin",
     "anticheat.MinecraftMixin",
     "rollback.ClientPlayNetworkHandlerMixin",

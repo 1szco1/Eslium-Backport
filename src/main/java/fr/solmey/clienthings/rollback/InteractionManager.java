@@ -42,7 +42,7 @@ public class InteractionManager {
             int id = entity.getId();
             if (ids.contains(id) && clientLevel.getEntityById(id) == null) {
                 clientLevel.addEntity(id, entity);
-                entity.isRemoved() = false;
+                ((fr.solmey.clienthings.mixin.entity.EntityAccessor) entity).clienthings$unsetRemoved();
             }
         }
         anticheatBypassEntities.clear();

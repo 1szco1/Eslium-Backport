@@ -120,7 +120,7 @@ public final class ConfigGui {
         screen.addToggle("Dynamic delay", () -> config.crystals.dynamicDelay, v -> config.crystals.dynamicDelay = v);
         screen.addInt("Delay (ms)", () -> config.crystals.delay, v -> config.crystals.delay = v, 0, 200);
         screen.addInt("Resync (ticks)", () -> config.crystals.resync, v -> config.crystals.resync = v, 0, 50);
-        screen.addAction("AutoDestroy", () -> screen.setScreen(autoDestroy(parent, config)));
+        screen.addAction("AutoDestroy", () -> screen.openScreen(autoDestroy(parent, config)));
         return screen;
     }
 

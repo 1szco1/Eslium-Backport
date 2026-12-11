@@ -27,7 +27,7 @@ public class SpawnEggItemMixin {
         if (JsonConfig.config.placeables.enabled && JsonConfig.shouldWork(JsonConfig.config.placeables.servers)) {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
-                EntityType<?> type = ((SpawnEggItem)(Object)this).getEntityType(stack.getTag());
+                EntityType<?> type = ((SpawnEggItem)(Object)this).getEntityType(stack.getNbt());
                 if (type != null) {
                     BlockHitResult hit = (BlockHitResult) user.raycast(5.0, 0.0F, false);
                     BlockPos pos = hit.getBlockPos().offset(hit.getSide());

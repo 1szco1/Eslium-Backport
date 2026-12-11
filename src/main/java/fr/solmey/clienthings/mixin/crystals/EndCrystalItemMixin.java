@@ -40,8 +40,7 @@ public abstract class EndCrystalItemMixin {
                     double d = blockPos2.getX();
                     double e = blockPos2.getY();
                     double f = blockPos2.getZ();
-                    List<Entity> list = new java.util.ArrayList<>();
-                    world.getEntityLookup().forEachIntersects(new Box(d, e, f, d + 1.0, e + 2.0, f + 1.0), list::add);
+                    List<Entity> list = world.getOtherEntities(null, new Box(d, e, f, d + 1.0, e + 2.0, f + 1.0));
                     boolean hasObstacle = false;
                     for (Entity entity : list) {
                         // Skip crystals that have been destroyed, are pending destruction or are
