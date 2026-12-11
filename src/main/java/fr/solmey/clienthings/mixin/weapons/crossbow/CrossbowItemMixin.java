@@ -6,7 +6,6 @@ import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.entity.FireworkEntity;
-import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.item.CrossbowItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
@@ -25,17 +24,20 @@ public class CrossbowItemMixin {
             if (world instanceof ClientWorld && shooter instanceof net.minecraft.entity.player.PlayerEntity) {
                 net.minecraft.entity.player.PlayerEntity player = (net.minecraft.entity.player.PlayerEntity) shooter;
 
-                ProjectileEntity proj;
+                net.minecraft.entity.Entity proj;
                 if (projectile.getItem() == net.minecraft.item.Items.FIREWORK_ROCKET) {
-                    proj = new FireworkEntity(world, projectile, player.getX(), player.getEyeY() - 0.15, player.getZ(), true);
+                    FireworkEntity rocket = new FireworkEntity(world, projectile, player.getX(), player.getEyeY() - 0.15, player.getZ(), true);
+                    float f = -net.minecraft.util.math.MathHelper.sin(player.yaw * 0.017453292F) * net.minecraft.util.math.MathHelper.cos(player.pitch * 0.017453292F);
+                    float g = -net.minecraft.util.math.MathHelper.sin(player.pitch * 0.017453292F);
+                    float h = net.minecraft.util.math.MathHelper.cos(player.yaw * 0.017453292F) * net.minecraft.util.math.MathHelper.cos(player.pitch * 0.017453292F);
+                    rocket.setVelocity(f, g, h, speed, divergence);
+                    proj = rocket;
                 } else {
                     ArrowEntity arrow = new ArrowEntity(world, player);
                     arrow.setDamage(2.0);
+                    arrow.setProperties(player, player.pitch, player.yaw, 0.0F, speed, divergence);
                     proj = arrow;
                 }
-
-                // In 1.16.5, use setProperties instead of setVelocity
-                proj.setProperties(player, player.pitch, player.yaw, 0.0F, speed, divergence);
 
                 int fakeId = Entities.getNextFakeId();
                 proj.setEntityId(fakeId);

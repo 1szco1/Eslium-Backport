@@ -18,7 +18,7 @@ public class ClienThings implements ClientModInitializer {
         JsonConfig.loadConfig();
 
         openConfigKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.clienthings.open_config", InputUtil.Type.KEYSYM, InputUtil.UNKNOWN_KEYCODE.getCode(), "category.clienthings"));
+                "key.clienthings.open_config", InputUtil.Type.KEYSYM, InputUtil.UNKNOWN_KEYCODE.getKeyCode(), "category.clienthings"));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openConfigKey.wasPressed()) {
