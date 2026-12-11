@@ -24,7 +24,7 @@ public class ExperienceBottleItemMixin {
                 ItemStack stack = user.getStackInHand(hand);
                 ExperienceBottleEntity bottle = new ExperienceBottleEntity(world, user);
                 bottle.setItem(stack);
-                bottle.setProperties(user, user.getPitch(), user.getYaw(), -20.0F, 0.7F, 1.0F);
+                bottle.setVelocity(user, user.getPitch(), user.getYaw(), -20.0F, 0.7F, 1.0F);
 
                 int fakeId = Entities.getNextFakeId();
                 bottle.setId(fakeId);

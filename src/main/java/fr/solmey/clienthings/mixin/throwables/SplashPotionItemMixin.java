@@ -24,7 +24,7 @@ public class SplashPotionItemMixin {
                 ItemStack stack = user.getStackInHand(hand);
                 PotionEntity potion = new PotionEntity(world, user);
                 potion.setItem(stack);
-                potion.setProperties(user, user.getPitch(), user.getYaw(), -20.0F, 0.5F, 1.0F);
+                potion.setVelocity(user, user.getPitch(), user.getYaw(), -20.0F, 0.5F, 1.0F);
 
                 int fakeId = Entities.getNextFakeId();
                 potion.setId(fakeId);

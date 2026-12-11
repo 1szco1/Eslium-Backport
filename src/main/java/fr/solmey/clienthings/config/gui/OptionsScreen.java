@@ -95,7 +95,7 @@ public class OptionsScreen extends Screen {
 
     private void rebuild() {
         this.clearChildren();
-        addDrawableChild(new ButtonWidget(this.width / 2 - 60, this.height - 28, 120, 20, Text.of("Done"), button -> this.onClose()));
+        addDrawableChild(new ButtonWidget(this.width / 2 - 60, this.height - 28, 120, 20, Text.of("Done"), button -> this.close()));
 
         int top = listTop();
         int bottom = listBottom();
@@ -148,7 +148,7 @@ public class OptionsScreen extends Screen {
     }
 
     @Override
-    public void onClose() {
+    public void close() {
         if (this.client != null) {
             this.client.setScreen(this.parent);
         }

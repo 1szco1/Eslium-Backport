@@ -43,7 +43,7 @@ public class AnchorBuffer {
         double px = packet.getX();
         double py = packet.getY();
         double pz = packet.getZ();
-        interacted.keySet().removeIf(pos -> pos.getSquaredDistance(px, py, pz, false) <= 16.0);
+        interacted.keySet().removeIf(pos -> new net.minecraft.util.math.Vec3d(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5).squaredDistanceTo(px, py, pz) <= 16.0);
     }
 
     public static void cleanupExpired() {

@@ -24,7 +24,7 @@ public class SnowballItemMixin {
                 ItemStack stack = user.getStackInHand(hand);
                 SnowballEntity snowball = new SnowballEntity(world, user);
                 snowball.setItem(stack);
-                snowball.setProperties(user, user.getPitch(), user.getYaw(), 0.0F, 1.5F, 1.0F);
+                snowball.setVelocity(user, user.getPitch(), user.getYaw(), 0.0F, 1.5F, 1.0F);
 
                 int fakeId = Entities.getNextFakeId();
                 snowball.setId(fakeId);

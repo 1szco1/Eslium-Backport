@@ -24,7 +24,7 @@ public class EggItemMixin {
                 ItemStack stack = user.getStackInHand(hand);
                 EggEntity egg = new EggEntity(world, user);
                 egg.setItem(stack);
-                egg.setProperties(user, user.getPitch(), user.getYaw(), 0.0F, 1.5F, 1.0F);
+                egg.setVelocity(user, user.getPitch(), user.getYaw(), 0.0F, 1.5F, 1.0F);
 
                 int fakeId = Entities.getNextFakeId();
                 egg.setId(fakeId);
