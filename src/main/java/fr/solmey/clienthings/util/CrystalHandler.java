@@ -38,7 +38,7 @@ public class CrystalHandler {
         if (attacker == null || attacker != player) return false;
         if (crystal.isInvulnerableTo(source)) return false;
 
-        double attackDamage = player.getAttributeValue(EntityAttributes.ATTACK_DAMAGE);
+        double attackDamage = player.getAttributeInstance(EntityAttributes.ATTACK_DAMAGE).getValue();
         if (!(attackDamage > 0.0D)) return false;
 
         byte type = Entities.getType(crystal);
