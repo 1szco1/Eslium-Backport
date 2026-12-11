@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main, '1.21.11', '1.15.2']
+    branches: [main, '1.21.11', '1.15.2', '1.14.4']
   workflow_dispatch:
 
 jobs:
@@ -17,6 +17,8 @@ jobs:
           - branch: '1.21.11'
             java: 21
           - branch: '1.15.2'
+            java: 17
+          - branch: '1.14.4'
             java: 17
     steps:
       - uses: actions/checkout@v4
