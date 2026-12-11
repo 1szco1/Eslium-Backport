@@ -26,7 +26,7 @@ public class CrossbowItemMixin {
 
                 net.minecraft.entity.Entity proj;
                 if (projectile.getItem() == net.minecraft.item.Items.FIREWORK_ROCKET) {
-                    FireworkEntity rocket = new FireworkEntity(world, projectile, player.getX(), player.getEyeY() - 0.15, player.getZ(), true);
+                    FireworkEntity rocket = new FireworkEntity(world, projectile, player.getPos().x, (player.getPos().y + player.getStandingEyeHeight()) - 0.15, player.getPos().z, true);
                     float f = -net.minecraft.util.math.MathHelper.sin(player.yaw * 0.017453292F) * net.minecraft.util.math.MathHelper.cos(player.pitch * 0.017453292F);
                     float g = -net.minecraft.util.math.MathHelper.sin(player.pitch * 0.017453292F);
                     float h = net.minecraft.util.math.MathHelper.cos(player.yaw * 0.017453292F) * net.minecraft.util.math.MathHelper.cos(player.pitch * 0.017453292F);

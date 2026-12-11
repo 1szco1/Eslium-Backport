@@ -97,9 +97,9 @@ public class SimulatedLevel {
         return new EntitySpawnS2CPacket(
             entity.getEntityId(),
             entity.getUuid(),
-            entity.getX(),
-            entity.getY(),
-            entity.getZ(),
+            entity.getPos().x,
+            entity.getPos().y,
+            entity.getPos().z,
             entity.pitch,
             entity.yaw,
             entity.getType(),

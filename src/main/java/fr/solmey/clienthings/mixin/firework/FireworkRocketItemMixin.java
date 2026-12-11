@@ -23,7 +23,7 @@ public class FireworkRocketItemMixin {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
                 FireworkEntity firework = new FireworkEntity(world, stack, user);
-                firework.updatePosition(user.getX(), user.getY() + user.getStandingEyeHeight() - 0.15, user.getZ());
+                firework.updatePosition(user.getPos().x, user.getPos().y + user.getStandingEyeHeight() - 0.15, user.getPos().z);
 
                 int fakeId = Entities.getNextFakeId();
                 firework.setEntityId(fakeId);

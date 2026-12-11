@@ -189,9 +189,9 @@ public class Entities {
                 maxDistance = JsonConfig.config.throwables.maxDistance;
             }
 
-            double dx = packet.getX() - fake.getX();
-            double dy = packet.getY() - fake.getY();
-            double dz = packet.getZ() - fake.getZ();
+            double dx = packet.getX() - fake.getPos().x;
+            double dy = packet.getY() - fake.getPos().y;
+            double dz = packet.getZ() - fake.getPos().z;
             double dist = dx * dx + dy * dy + dz * dz;
 
             if (dist <= maxDistance * maxDistance && dist < bestDistance) {

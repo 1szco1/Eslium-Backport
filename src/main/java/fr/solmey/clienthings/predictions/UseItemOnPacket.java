@@ -35,7 +35,7 @@ public class UseItemOnPacket {
 
             if (JsonConfig.config == null) return;
 
-            BlockHitResult blockHit = sPacket.getHitY();
+            BlockHitResult blockHit = sPacket.getBlockHitResult();
             BlockPos pos = blockHit.getBlockPos();
 
             BlockState state = level.getBlockState(pos);

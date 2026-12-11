@@ -10,6 +10,6 @@ public class Sounds {
         MinecraftClient client = MinecraftClient.getInstance();
         ClientPlayerEntity player = client.player;
         if (player == null) return;
-        client.world.playSound(player.getX(), player.getY(), player.getZ(), sound, SoundCategory.PLAYERS, volume, pitch, false);
+        client.world.playSound(player.getPos().x, player.getPos().y, player.getPos().z, sound, SoundCategory.PLAYERS, volume, pitch, false);
     }
 }

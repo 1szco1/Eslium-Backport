@@ -23,8 +23,8 @@ public class EyeOfEnderItemMixin {
         if (JsonConfig.config.throwables.enabled && JsonConfig.shouldWork(JsonConfig.config.throwables.servers)) {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
-                BlockPos pos = new BlockPos(user.getX(), user.getY(), user.getZ());
-                EnderEyeEntity eye = new EnderEyeEntity(world, user.getX(), user.getY() + user.getStandingEyeHeight() - 0.25, user.getZ());
+                BlockPos pos = new BlockPos(user.getPos().x, user.getPos().y, user.getPos().z);
+                EnderEyeEntity eye = new EnderEyeEntity(world, user.getPos().x, user.getPos().y + user.getStandingEyeHeight() - 0.25, user.getPos().z);
                 eye.moveTowards(pos);
 
                 int fakeId = Entities.getNextFakeId();

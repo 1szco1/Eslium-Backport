@@ -23,9 +23,9 @@ public class ChorusFruitItemMixin {
                 for (int i = 0; i < 16; i++) {
                     world.addParticle(
                         net.minecraft.particle.ParticleTypes.PORTAL,
-                        user.getX() + (world.random.nextDouble() - 0.5) * 2.0,
-                        user.getY() + world.random.nextDouble() * 2.0,
-                        user.getZ() + (world.random.nextDouble() - 0.5) * 2.0,
+                        user.getPos().x + (world.random.nextDouble() - 0.5) * 2.0,
+                        user.getPos().y + world.random.nextDouble() * 2.0,
+                        user.getPos().z + (world.random.nextDouble() - 0.5) * 2.0,
                         0.0, 0.0, 0.0
                     );
                 }
