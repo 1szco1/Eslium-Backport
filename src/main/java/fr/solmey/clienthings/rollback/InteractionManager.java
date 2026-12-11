@@ -60,7 +60,7 @@ public class InteractionManager {
                 Entity entity = clientLevel.getEntityById(((EntitySpawnS2CPacket) packet).getId());
                 if (entity != null && !anticheatBypassEntities.contains(entity)) {
                     anticheatBypassEntities.add(entity);
-                    clientLevel.removeEntity(entity.getId());
+                    clientLevel.removeEntity(entity.getId(), net.minecraft.entity.Entity.RemovalReason.DISCARDED);
                 }
             }
         }

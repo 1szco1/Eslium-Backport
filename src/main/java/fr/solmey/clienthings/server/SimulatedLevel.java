@@ -43,7 +43,7 @@ public class SimulatedLevel {
 
     public static void tick(ClientWorld clientWorld) { // Tick server level
         for (Entity entity : newEntities) {
-            clientWorld.removeEntity(entity.getId());
+            clientWorld.removeEntity(entity.getId(), net.minecraft.entity.Entity.RemovalReason.DISCARDED);
 
             final List<Packet<?>> packets = new ArrayList<>();
             sendPairingData(entity, new Consumer<Packet<?>>() {

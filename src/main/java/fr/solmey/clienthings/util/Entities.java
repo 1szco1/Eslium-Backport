@@ -128,7 +128,7 @@ public class Entities {
         ClientPlayerEntity player = mc == null ? null : mc.player;
         if (player != null && player.world instanceof ClientWorld) {
             entity.remove(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
-            ((ClientWorld) player.world).removeEntity(entity.getId());
+            ((ClientWorld) player.world).removeEntity(entity.getId(), net.minecraft.entity.Entity.RemovalReason.DISCARDED);
         }
 
         for (int i = 0; i < entities.length; i++) {
