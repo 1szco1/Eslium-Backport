@@ -62,7 +62,7 @@ public class RespawnAnchorBlockMixin {
         }
 
         // Check if dimension causes anchor to explode (!isRespawnAnchorWorking)
-        if (world.getDimension().isRespawnAnchorWorking()) {
+        if (world.getDimension().respawnAnchorWorks()) {
             return; // In Nether, anchors set spawn point, they do not explode
         }
 

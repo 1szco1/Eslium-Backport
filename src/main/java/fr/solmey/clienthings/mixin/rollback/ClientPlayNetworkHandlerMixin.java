@@ -43,7 +43,7 @@ public class ClientPlayNetworkHandlerMixin {
             if (!(packetToCheck instanceof EntitySpawnS2CPacket)) continue;
 
             EntitySpawnS2CPacket cPacket = (EntitySpawnS2CPacket) packetToCheck;
-            if (packet.getEntityTypeId() != cPacket.getEntityTypeId()) continue;
+            if (!packet.getEntityType().equals(cPacket.getEntityType())) continue;
 
             double dx = packet.getX() - cPacket.getX();
             double dy = packet.getY() - cPacket.getY();

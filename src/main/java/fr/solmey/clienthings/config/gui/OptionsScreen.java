@@ -48,14 +48,14 @@ public class OptionsScreen extends Screen {
     }
 
     public OptionsScreen addAction(String label, Runnable action) {
-        this.rows.add((screen, x, y, w) -> screen.addDrawableChild(new ButtonWidget(x, y, w, 20, Text.of(label), button -> action.run())));
+        this.rows.add((screen, x, y, w) -> screen.addDrawableChild(new ButtonWidget(x, y, w, 20, Text.of(label), button -> action.run(, ButtonWidget.DEFAULT_NARRATION_SUPPLIER))));
         return this;
     }
 
     public OptionsScreen addNav(String label, Supplier<Boolean> enabledGet, Consumer<Boolean> enabledSet, Supplier<Screen> open) {
         this.rows.add((screen, x, y, w) -> {
             int buttonWidth = enabledGet == null ? w : w - 26;
-            screen.addDrawableChild(new ButtonWidget(x, y, buttonWidth, 20, Text.of(label), button -> screen.client.setScreen(open.get())));
+            screen.addDrawableChild(new ButtonWidget(x, y, buttonWidth, 20, Text.of(label), button -> screen.client.setScreen(open.get(), ButtonWidget.DEFAULT_NARRATION_SUPPLIER)));
             if (enabledGet != null) {
                 screen.addDrawableChild(new Toggle(x + w - 22, y, 20, 20, Text.of(""), Boolean.TRUE.equals(enabledGet.get()), value -> {
                     enabledSet.accept(value);
@@ -95,7 +95,7 @@ public class OptionsScreen extends Screen {
 
     private void rebuild() {
         this.clearChildren();
-        addDrawableChild(new ButtonWidget(this.width / 2 - 60, this.height - 28, 120, 20, Text.of("Done"), button -> this.close()));
+        addDrawableChild(new ButtonWidget(this.width / 2 - 60, this.height - 28, 120, 20, Text.of("Done"), button -> this.close(, ButtonWidget.DEFAULT_NARRATION_SUPPLIER)));
 
         int top = listTop();
         int bottom = listBottom();
@@ -131,7 +131,7 @@ public class OptionsScreen extends Screen {
     public void render(MatrixStack matrices, int mouseX, int mouseY, float delta) {
         this.renderBackground(matrices);
         super.render(matrices, mouseX, mouseY, delta);
-        drawCenteredText(matrices, this.textRenderer, this.title, this.width / 2, 12, 0xFFFFFF);
+        drawCenteredTextWithShadow(matrices, this.textRenderer, this.title, this.width / 2, 12, 0xFFFFFF);
 
         int top = listTop();
         int bottom = listBottom();

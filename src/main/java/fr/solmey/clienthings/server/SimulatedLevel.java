@@ -64,7 +64,7 @@ public class SimulatedLevel {
     private static void sendPairingData(Entity entity, Consumer<Packet<?>> broadcast) { // From ServerEntity.java
         Packet<?> packet = getAddEntityPacket(entity);
         broadcast.accept(packet);
-        broadcast.accept(new EntityTrackerUpdateS2CPacket(entity.getId(), entity.getDataTracker(), true));
+        broadcast.accept(new EntityTrackerUpdateS2CPacket(entity.getId(), entity.getDataTracker().getChangedEntries()));
 
         if (entity instanceof LivingEntity) {
             LivingEntity livingEntity = (LivingEntity) entity;
@@ -100,17 +100,6 @@ public class SimulatedLevel {
     }
 
     private static Packet<?> getAddEntityPacket(Entity entity) {
-        return new EntitySpawnS2CPacket(
-            entity.getId(),
-            entity.getUuid(),
-            entity.getX(),
-            entity.getY(),
-            entity.getZ(),
-            entity.getPitch(),
-            entity.getYaw(),
-            entity.getType(),
-            0,
-            entity.getVelocity()
-        );
+        return new EntitySpawnS2CPacket(entity, 0);
     }
 }

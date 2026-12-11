@@ -31,7 +31,7 @@ public class Elytras {
         for (Hand hand : Hand.values()) {
             ItemStack stack = player.getStackInHand(hand);
             if (stack.getItem() == Items.FIREWORK_ROCKET) {
-                client.interactionManager.interactItem(player, client.world, hand);
+                client.interactionManager.interactItem(player, hand);
                 return;
             }
         }

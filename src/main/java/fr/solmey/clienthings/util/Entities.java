@@ -181,7 +181,7 @@ public class Entities {
             if (initialEntities[i] == null || type[i] != FAKE) continue;
 
             Entity fake = initialEntities[i];
-            if (packet.getEntityTypeId() != fake.getType()) continue;
+            if (!packet.getEntityType().equals(fake.getType())) continue;
 
             double maxDistance = 16.0D;
             if (isThrowable(fake) && JsonConfig.config != null && JsonConfig.config.throwables != null

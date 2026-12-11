@@ -13,7 +13,7 @@ public class ClientPlayNetworkHandlerMixin {
     @Inject(method = "onGameMessage", at = @At("HEAD"), cancellable = true)
     private void onGameMessage(GameMessageS2CPacket packet, CallbackInfo ci) {
         if (JsonConfig.config.optout) {
-            String message = packet.getMessage().getString();
+            String message = packet.content().getString();
             if (message.contains("Eslium") || message.contains("clienthings")) {
                 // Handle opt-out messages
             }
