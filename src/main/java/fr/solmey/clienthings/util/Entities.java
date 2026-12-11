@@ -165,7 +165,7 @@ public class Entities {
         ClientWorld clientWorld = (ClientWorld) player.world;
 
         Entity entity = packet.getEntity(clientWorld);
-        if (entity != null && packet.isPositionChanged() && has(entity, NOT_SYNCHRONISE)) {
+        if (entity != null && (packet.getDeltaXShort() != 0 || packet.getDeltaYShort() != 0 || packet.getDeltaZShort() != 0) && has(entity, NOT_SYNCHRONISE)) {
             return true;
         }
         return false;

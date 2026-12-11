@@ -20,7 +20,7 @@ public class BedBlockMixin {
     @Inject(method = "onUse", at = @At("HEAD"), cancellable = true)
     private void onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit, CallbackInfoReturnable<ActionResult> cir) {
         if (JsonConfig.config.interactables.enabled && JsonConfig.shouldWork(JsonConfig.config.interactables.servers)) {
-            if (world.getDimension().isBedWorking()) {
+            if ((!world.getDimension().isNether() && world.getDimension().getType() != net.minecraft.world.dimension.DimensionType.THE_END)) {
                 // Normal bed behavior - client already predicts sleep
             } else {
                 // Predict explosion in Nether/End

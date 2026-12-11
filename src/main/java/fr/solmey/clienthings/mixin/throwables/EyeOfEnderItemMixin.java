@@ -25,7 +25,7 @@ public class EyeOfEnderItemMixin {
                 ItemStack stack = user.getStackInHand(hand);
                 BlockPos pos = new BlockPos(user.getX(), user.getY(), user.getZ());
                 EnderEyeEntity eye = new EnderEyeEntity(world, user.getX(), user.getY() + user.getStandingEyeHeight() - 0.25, user.getZ());
-                eye.initTargetPos(pos);
+                eye.moveTowards(pos);
 
                 int fakeId = Entities.getNextFakeId();
                 eye.setEntityId(fakeId);

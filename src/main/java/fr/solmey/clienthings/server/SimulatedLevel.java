@@ -69,22 +69,16 @@ public class SimulatedLevel {
         if (entity instanceof LivingEntity) {
             LivingEntity livingEntity = (LivingEntity) entity;
 
-            Collection<EntityAttributeInstance> attributes = livingEntity.getAttributes().getAttributesToSend();
+            Collection<EntityAttributeInstance> attributes = livingEntity.getAttributes().values();
             if (!attributes.isEmpty()) {
                 broadcast.accept(new EntityAttributesS2CPacket(entity.getEntityId(), attributes));
             }
 
-            List<Pair<EquipmentSlot, ItemStack>> slots = Lists.newArrayList();
-
             for (EquipmentSlot slot : EquipmentSlot.values()) {
                 ItemStack itemStack = livingEntity.getEquippedStack(slot);
                 if (!itemStack.isEmpty()) {
-                    slots.add(Pair.of(slot, itemStack.copy()));
+                    broadcast.accept(new EntityEquipmentUpdateS2CPacket(entity.getEntityId(), slot, itemStack.copy()));
                 }
-            }
-
-            if (!slots.isEmpty()) {
-                broadcast.accept(new EntityEquipmentUpdateS2CPacket(entity.getEntityId(), slots));
             }
         }
 

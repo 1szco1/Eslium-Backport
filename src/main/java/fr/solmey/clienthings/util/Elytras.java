@@ -18,7 +18,7 @@ public class Elytras {
 
         ItemStack chestStack = player.getEquippedStack(EquipmentSlot.CHEST);
         if (chestStack.getItem() == Items.ELYTRA && ElytraItem.isUsable(chestStack)) {
-            player.startFallFlying();
+            ((fr.solmey.clienthings.mixin.entity.EntityAccessor) player).clienthings$setFlag(7, true);
         }
     }
 

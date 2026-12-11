@@ -32,7 +32,7 @@ public class Rollback {
             }
 
             if (entity instanceof EnderCrystalEntity && realEntity instanceof EnderCrystalEntity) {
-                ((EnderCrystalEntity) realEntity).endCrystalAge = ((EnderCrystalEntity) entity).endCrystalAge;
+                ((EnderCrystalEntity) realEntity).field_7034 = ((EnderCrystalEntity) entity).field_7034;
             }
             clientLevel.removeEntity(clientboundAddEntityPacket.getId());
         }

@@ -17,7 +17,7 @@ public class Swap {
         PlayerInventory inventory = player.inventory;
         if (slot >= 0 && slot < inventory.main.size()) {
             client.interactionManager.clickSlot(
-                player.playerScreenHandler.syncId,
+                player.playerContainer.syncId,
                 slot,
                 player.inventory.selectedSlot,
                 SlotActionType.SWAP,

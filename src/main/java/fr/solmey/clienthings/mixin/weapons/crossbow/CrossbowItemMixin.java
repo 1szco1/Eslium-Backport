@@ -27,7 +27,7 @@ public class CrossbowItemMixin {
 
                 ProjectileEntity proj;
                 if (projectile.getItem() == net.minecraft.item.Items.FIREWORK_ROCKET) {
-                    proj = new FireworkEntity(world, projectile, player, player.getX(), player.getEyeY() - 0.15, player.getZ(), true);
+                    proj = new FireworkEntity(world, projectile, player.getX(), player.getEyeY() - 0.15, player.getZ(), true);
                 } else {
                     ArrowEntity arrow = new ArrowEntity(world, player);
                     arrow.setDamage(2.0);

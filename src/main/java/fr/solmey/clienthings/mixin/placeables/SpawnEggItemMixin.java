@@ -29,7 +29,7 @@ public class SpawnEggItemMixin {
                 ItemStack stack = user.getStackInHand(hand);
                 EntityType<?> type = ((SpawnEggItem)(Object)this).getEntityType(stack.getTag());
                 if (type != null) {
-                    BlockHitResult hit = (BlockHitResult) user.raycast(5.0, 0.0F, false);
+                    BlockHitResult hit = (BlockHitResult) user.rayTrace(5.0, 0.0F, false);
                     BlockPos pos = hit.getBlockPos().offset(hit.getSide());
                     Entity entity = type.create(world);
                     if (entity != null) {

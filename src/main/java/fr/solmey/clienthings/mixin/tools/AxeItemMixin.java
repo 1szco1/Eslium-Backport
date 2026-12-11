@@ -26,17 +26,13 @@ public class AxeItemMixin {
         STRIPPED_MAP.put(Blocks.JUNGLE_LOG, Blocks.STRIPPED_JUNGLE_LOG);
         STRIPPED_MAP.put(Blocks.ACACIA_LOG, Blocks.STRIPPED_ACACIA_LOG);
         STRIPPED_MAP.put(Blocks.DARK_OAK_LOG, Blocks.STRIPPED_DARK_OAK_LOG);
-        STRIPPED_MAP.put(Blocks.CRIMSON_STEM, Blocks.STRIPPED_CRIMSON_STEM);
-        STRIPPED_MAP.put(Blocks.WARPED_STEM, Blocks.STRIPPED_WARPED_STEM);
-        STRIPPED_MAP.put(Blocks.OAK_WOOD, Blocks.STRIPPED_OAK_WOOD);
+                        STRIPPED_MAP.put(Blocks.OAK_WOOD, Blocks.STRIPPED_OAK_WOOD);
         STRIPPED_MAP.put(Blocks.SPRUCE_WOOD, Blocks.STRIPPED_SPRUCE_WOOD);
         STRIPPED_MAP.put(Blocks.BIRCH_WOOD, Blocks.STRIPPED_BIRCH_WOOD);
         STRIPPED_MAP.put(Blocks.JUNGLE_WOOD, Blocks.STRIPPED_JUNGLE_WOOD);
         STRIPPED_MAP.put(Blocks.ACACIA_WOOD, Blocks.STRIPPED_ACACIA_WOOD);
         STRIPPED_MAP.put(Blocks.DARK_OAK_WOOD, Blocks.STRIPPED_DARK_OAK_WOOD);
-        STRIPPED_MAP.put(Blocks.CRIMSON_HYPHAE, Blocks.STRIPPED_CRIMSON_HYPHAE);
-        STRIPPED_MAP.put(Blocks.WARPED_HYPHAE, Blocks.STRIPPED_WARPED_HYPHAE);
-    }
+                    }
 
     @Inject(method = "useOnBlock", at = @At("TAIL"), cancellable = true)
     private void useOnBlock(ItemUsageContext context, CallbackInfoReturnable<ActionResult> cir) {

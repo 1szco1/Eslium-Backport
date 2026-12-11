@@ -62,7 +62,8 @@
     "combat.ShieldItemMixin",
     "redstone.RedstoneWireBlockMixin",
     "redstone.RepeaterBlockMixin",
-    "redstone.ComparatorBlockMixin"
+    "redstone.ComparatorBlockMixin",
+    "entity.EntityAccessor"
   ],
   "server": [
     "optout.ServerPlayNetworkHandlerMixin"
