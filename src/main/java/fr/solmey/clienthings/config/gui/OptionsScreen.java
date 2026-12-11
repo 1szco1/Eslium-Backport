@@ -3,7 +3,7 @@ package fr.solmey.clienthings.config.gui;
 import fr.solmey.clienthings.config.JsonConfig;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.text.LiteralText;
 import net.minecraft.text.Text;
 
 import java.util.ArrayList;
@@ -28,7 +28,7 @@ public class OptionsScreen extends Screen {
     }
 
     public OptionsScreen addToggle(String label, Supplier<Boolean> get, Consumer<Boolean> set) {
-        this.rows.add((screen, x, y, w) -> screen.addButton(new Toggle(x, y, w, 20, Text.of(label), Boolean.TRUE.equals(get.get()), value -> {
+        this.rows.add((screen, x, y, w) -> screen.addButton(new Toggle(x, y, w, 20, label, Boolean.TRUE.equals(get.get()), value -> {
             set.accept(value);
             screen.changed();
         })));
@@ -48,16 +48,16 @@ public class OptionsScreen extends Screen {
     }
 
     public OptionsScreen addAction(String label, Runnable action) {
-        this.rows.add((screen, x, y, w) -> screen.addButton(new ButtonWidget(x, y, w, 20, Text.of(label), button -> action.run())));
+        this.rows.add((screen, x, y, w) -> screen.addButton(new ButtonWidget(x, y, w, 20, label, button -> action.run())));
         return this;
     }
 
     public OptionsScreen addNav(String label, Supplier<Boolean> enabledGet, Consumer<Boolean> enabledSet, Supplier<Screen> open) {
         this.rows.add((screen, x, y, w) -> {
             int buttonWidth = enabledGet == null ? w : w - 26;
-            screen.addButton(new ButtonWidget(x, y, buttonWidth, 20, Text.of(label), button -> screen.client.openScreen(open.get())));
+            screen.addButton(new ButtonWidget(x, y, buttonWidth, 20, label, button -> screen.minecraft.openScreen(open.get())));
             if (enabledGet != null) {
-                screen.addButton(new Toggle(x + w - 22, y, 20, 20, Text.of(""), Boolean.TRUE.equals(enabledGet.get()), value -> {
+                screen.addButton(new Toggle(x + w - 22, y, 20, 20, "", Boolean.TRUE.equals(enabledGet.get()), value -> {
                     enabledSet.accept(value);
                     screen.changed();
                 }));
@@ -71,8 +71,8 @@ public class OptionsScreen extends Screen {
     }
 
     public void openScreen(Screen screen) {
-        if (this.client != null) {
-            this.client.openScreen(screen);
+        if (this.minecraft != null) {
+            this.minecraft.openScreen(screen);
         }
     }
 
@@ -96,7 +96,7 @@ public class OptionsScreen extends Screen {
     private void rebuild() {
         this.buttons.clear();
         this.children.clear();
-        addButton(new ButtonWidget(this.width / 2 - 60, this.height - 28, 120, 20, Text.of("Done"), button -> this.onClose()));
+        addButton(new ButtonWidget(this.width / 2 - 60, this.height - 28, 120, 20, "Done", button -> this.onClose()));
 
         int top = listTop();
         int bottom = listBottom();
@@ -129,10 +129,11 @@ public class OptionsScreen extends Screen {
     }
 
     @Override
-    public void render(MatrixStack matrices, int mouseX, int mouseY, float delta) {
-        this.renderBackground(matrices);
-        super.render(matrices, mouseX, mouseY, delta);
-        drawCenteredText(matrices, this.textRenderer, this.title, this.width / 2, 12, 0xFFFFFF);
+    public void render(int mouseX, int mouseY, float delta) {
+        this.renderBackground();
+        super.render(mouseX, mouseY, delta);
+        String heading = this.title.getString();
+        this.font.draw(heading, this.width / 2f - this.font.getStringWidth(heading) / 2f, 12, 0xFFFFFF);
 
         int top = listTop();
         int bottom = listBottom();
@@ -143,15 +144,15 @@ public class OptionsScreen extends Screen {
             int maxScroll = content - trackHeight;
             int thumbY = top + (maxScroll == 0 ? 0 : (int) ((trackHeight - thumbHeight) * (this.scroll / maxScroll)));
             int barX = this.width / 2 + panelWidth() / 2 + 4;
-            fill(matrices, barX, top, barX + 4, bottom, 0x40000000);
-            fill(matrices, barX, thumbY, barX + 4, thumbY + thumbHeight, 0xFFAAAAAA);
+            net.minecraft.client.gui.DrawableHelper.fill(barX, top, barX + 4, bottom, 0x40000000);
+            net.minecraft.client.gui.DrawableHelper.fill(barX, thumbY, barX + 4, thumbY + thumbHeight, 0xFFAAAAAA);
         }
     }
 
     @Override
     public void onClose() {
-        if (this.client != null) {
-            this.client.openScreen(this.parent);
+        if (this.minecraft != null) {
+            this.minecraft.openScreen(this.parent);
         }
     }
 }

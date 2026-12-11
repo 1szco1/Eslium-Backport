@@ -9,8 +9,6 @@
     "anticheat.ClientWorldMixin",
     "anticheat.MinecraftMixin",
     "rollback.ClientPlayNetworkHandlerMixin",
-    "anchors.GameRendererMixin",
-    "anchors.WorldRendererMixin",
     "consumables.LivingEntityMixin",
     "consumables.FoodComponentMixin",
     "consumables.ChorusFruitItemMixin",

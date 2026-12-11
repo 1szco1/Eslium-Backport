@@ -1,6 +1,5 @@
 package fr.solmey.clienthings.mixin.system;
 
-import fr.solmey.clienthings.util.AnchorBuffer;
 import fr.solmey.clienthings.util.Entities;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
@@ -25,17 +24,4 @@ public class ClientPlayNetworkHandlerMixin {
         }
     }
 
-    @Inject(method = "onBlockUpdate", at = @At("HEAD"))
-    private void onBlockUpdate(BlockUpdateS2CPacket packet, CallbackInfo ci) {
-        if (packet != null && packet.getPos() != null) {
-            AnchorBuffer.removeInteracted(packet.getPos());
-        }
-    }
-
-    @Inject(method = "onExplosion", at = @At("HEAD"))
-    private void onExplosion(ExplosionS2CPacket packet, CallbackInfo ci) {
-        if (packet != null) {
-            AnchorBuffer.handleExplosion(packet);
-        }
-    }
 }

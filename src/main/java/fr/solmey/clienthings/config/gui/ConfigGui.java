@@ -4,6 +4,7 @@ import fr.solmey.clienthings.config.Config;
 import fr.solmey.clienthings.config.JsonConfig;
 import fr.solmey.clienthings.config.Servers;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.text.LiteralText;
 import net.minecraft.text.Text;
 
 import java.util.function.Consumer;
@@ -19,7 +20,7 @@ public final class ConfigGui {
         }
         Config config = JsonConfig.config;
 
-        OptionsScreen main = new OptionsScreen(Text.of("Eslium Config"), parent);
+        OptionsScreen main = new OptionsScreen(new LiteralText("Eslium Config"), parent);
 
         main.addNav("General", null, null, () -> general(main, config))
                 .addNav("Consumables", () -> config.consumables.enabled, v -> config.consumables.enabled = v,
@@ -99,7 +100,7 @@ public final class ConfigGui {
     }
 
     private static OptionsScreen general(OptionsScreen parent, Config config) {
-        OptionsScreen screen = new OptionsScreen(Text.of("General"), parent);
+        OptionsScreen screen = new OptionsScreen(new LiteralText("General"), parent);
         screen.addToggle("Mod enabled", () -> config.enabled, v -> config.enabled = v);
         screen.addToggle("Opt out", () -> config.optout, v -> config.optout = v);
         screen.addToggle("Debug", () -> config.debug, v -> config.debug = v);
@@ -113,7 +114,7 @@ public final class ConfigGui {
     }
 
     private static OptionsScreen crystals(OptionsScreen parent, Config config) {
-        OptionsScreen screen = new OptionsScreen(Text.of("Crystals"), parent);
+        OptionsScreen screen = new OptionsScreen(new LiteralText("Crystals"), parent);
         screen.addToggle("Enabled", () -> config.crystals.enabled, v -> config.crystals.enabled = v);
         addServers(screen, config.crystals.servers);
         screen.addInt("Max time (ms)", () -> config.crystals.maxTime, v -> config.crystals.maxTime = v, 0, 20000);
@@ -125,14 +126,14 @@ public final class ConfigGui {
     }
 
     private static OptionsScreen autoDestroy(OptionsScreen parent, Config config) {
-        OptionsScreen screen = new OptionsScreen(Text.of("AutoDestroy"), parent);
+        OptionsScreen screen = new OptionsScreen(new LiteralText("AutoDestroy"), parent);
         screen.addToggle("Enabled", () -> config.crystals.autoDestroy.enabled, v -> config.crystals.autoDestroy.enabled = v);
         screen.addInt("Max time (ms)", () -> config.crystals.autoDestroy.maxTime, v -> config.crystals.autoDestroy.maxTime = v, 0, 20000);
         return screen;
     }
 
     private static OptionsScreen anchors(OptionsScreen parent, Config config) {
-        OptionsScreen screen = new OptionsScreen(Text.of("Anchors"), parent);
+        OptionsScreen screen = new OptionsScreen(new LiteralText("Anchors"), parent);
         screen.addToggle("Enabled", () -> config.anchors.enabled, v -> config.anchors.enabled = v);
         addServers(screen, config.anchors.servers);
         screen.addInt("Max time (ms)", () -> config.anchors.maxTime, v -> config.anchors.maxTime = v, 0, 20000);
@@ -147,7 +148,7 @@ public final class ConfigGui {
             Supplier<Boolean> enabledGet, Consumer<Boolean> enabledSet, Servers servers,
             Supplier<Integer> maxTimeGet, Consumer<Integer> maxTimeSet,
             Supplier<Integer> maxDistanceGet, Consumer<Integer> maxDistanceSet) {
-        OptionsScreen screen = new OptionsScreen(Text.of(title), parent);
+        OptionsScreen screen = new OptionsScreen(new LiteralText(title), parent);
         screen.addToggle("Enabled", enabledGet, enabledSet);
         addServers(screen, servers);
         if (maxTimeGet != null) {

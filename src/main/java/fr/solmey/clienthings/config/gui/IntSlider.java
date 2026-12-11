@@ -1,7 +1,6 @@
 package fr.solmey.clienthings.config.gui;
 
 import net.minecraft.client.gui.widget.SliderWidget;
-import net.minecraft.text.Text;
 
 import java.util.function.IntConsumer;
 
@@ -12,7 +11,7 @@ public class IntSlider extends SliderWidget {
     private final String label;
 
     public IntSlider(int x, int y, int width, int height, String label, int value, int min, int max, IntConsumer setter) {
-        super(x, y, width, height, Text.of(label + ": " + value), normalize(value, min, max));
+        super(x, y, width, height, normalize(value, min, max));
         this.label = label;
         this.setter = setter;
         this.min = min;
@@ -28,7 +27,7 @@ public class IntSlider extends SliderWidget {
 
     @Override
     protected void updateMessage() {
-        setMessage(Text.of(this.label + ": " + current()));
+        setMessage(this.label + ": " + current());
     }
 
     @Override
