@@ -10,7 +10,7 @@ import com.google.common.collect.Multimap;
 
 import fr.solmey.clienthings.rollback.InteractionManager;
 import fr.solmey.clienthings.server.SimulatedInventory;
-import net.minecraft.network.Packet;
+import net.minecraft.network.packet.Packet;
 
 public class Data {
 

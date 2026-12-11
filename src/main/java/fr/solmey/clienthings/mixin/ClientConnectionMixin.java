@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import fr.solmey.clienthings.ClienThings;
 import fr.solmey.clienthings.data.Data;
 import net.minecraft.network.ClientConnection;
-import net.minecraft.network.Packet;
+import net.minecraft.network.packet.Packet;
 
 @Mixin(ClientConnection.class)
 public class ClientConnectionMixin {

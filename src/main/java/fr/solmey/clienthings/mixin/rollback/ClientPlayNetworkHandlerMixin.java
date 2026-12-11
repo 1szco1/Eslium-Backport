@@ -13,7 +13,7 @@ import fr.solmey.clienthings.data.Data;
 import fr.solmey.clienthings.rollback.InteractionManager;
 import fr.solmey.clienthings.rollback.Rollback;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
-import net.minecraft.network.Packet;
+import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.s2c.play.EntitySpawnS2CPacket;
 
 @Mixin(ClientPlayNetworkHandler.class)
