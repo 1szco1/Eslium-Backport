@@ -46,7 +46,6 @@
     "placeables.ItemFrameItemMixin",
     "placeables.SignItemMixin",
     "interactables.BedBlockMixin",
-    "interactables.RespawnAnchorBlockMixin",
     "interactables.TntBlockMixin",
     "interactables.DragonEggBlockMixin",
     "interactables.DoorBlockMixin",

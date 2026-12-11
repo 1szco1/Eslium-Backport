@@ -4,7 +4,7 @@ import fr.solmey.clienthings.config.JsonConfig;
 import fr.solmey.clienthings.util.Entities;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.thrown.EggEntity;
+import net.minecraft.entity.thrown.ThrownThrownEggEntity;
 import net.minecraft.item.EggItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
@@ -22,7 +22,7 @@ public class EggItemMixin {
         if (JsonConfig.config.throwables.enabled && JsonConfig.shouldWork(JsonConfig.config.throwables.servers)) {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
-                EggEntity egg = new EggEntity(world, user);
+                ThrownEggEntity egg = new ThrownEggEntity(world, user);
                 egg.setItem(stack);
                 egg.setProperties(user, user.pitch, user.yaw, 0.0F, 1.5F, 1.0F);
 

@@ -7,7 +7,7 @@ import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.decoration.EndCrystalEntity;
+import net.minecraft.entity.decoration.EnderCrystalEntity;
 
 import java.util.IdentityHashMap;
 import java.util.Iterator;
@@ -17,7 +17,7 @@ public class CrystalHandler {
     private static final Map<Entity, Integer> HIDDEN = new IdentityHashMap<>();
     private static final Map<Entity, Long> SCHEDULED = new IdentityHashMap<>();
 
-    public static boolean tryHit(EndCrystalEntity crystal, DamageSource source, float amount) {
+    public static boolean tryHit(EnderCrystalEntity crystal, DamageSource source, float amount) {
         if (crystal == null || source == null) return false;
 
         MinecraftClient client = MinecraftClient.getInstance();

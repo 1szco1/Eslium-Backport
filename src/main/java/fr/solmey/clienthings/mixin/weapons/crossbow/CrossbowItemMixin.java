@@ -5,7 +5,7 @@ import fr.solmey.clienthings.util.Entities;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.projectile.ArrowEntity;
-import net.minecraft.entity.projectile.FireworkRocketEntity;
+import net.minecraft.entity.FireworkEntity;
 import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.item.CrossbowItem;
 import net.minecraft.item.ItemStack;
@@ -27,7 +27,7 @@ public class CrossbowItemMixin {
 
                 ProjectileEntity proj;
                 if (projectile.getItem() == net.minecraft.item.Items.FIREWORK_ROCKET) {
-                    proj = new FireworkRocketEntity(world, projectile, player, player.getX(), player.getEyeY() - 0.15, player.getZ(), true);
+                    proj = new FireworkEntity(world, projectile, player, player.getX(), player.getEyeY() - 0.15, player.getZ(), true);
                 } else {
                     ArrowEntity arrow = new ArrowEntity(world, player);
                     arrow.setDamage(2.0);

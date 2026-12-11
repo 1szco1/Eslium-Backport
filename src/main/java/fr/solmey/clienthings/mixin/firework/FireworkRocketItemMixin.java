@@ -4,7 +4,7 @@ import fr.solmey.clienthings.config.JsonConfig;
 import fr.solmey.clienthings.util.Entities;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.FireworkRocketEntity;
+import net.minecraft.entity.FireworkEntity;
 import net.minecraft.item.FireworkItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
@@ -22,7 +22,7 @@ public class FireworkRocketItemMixin {
         if (JsonConfig.config.firework.enabled && JsonConfig.shouldWork(JsonConfig.config.firework.servers)) {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
-                FireworkRocketEntity firework = new FireworkRocketEntity(world, stack, user);
+                FireworkEntity firework = new FireworkEntity(world, stack, user);
                 firework.updatePosition(user.getX(), user.getY() + user.getStandingEyeHeight() - 0.15, user.getZ());
 
                 int fakeId = Entities.getNextFakeId();

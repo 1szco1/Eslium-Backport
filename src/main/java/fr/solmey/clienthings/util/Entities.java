@@ -5,15 +5,15 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EyeOfEnderEntity;
-import net.minecraft.entity.decoration.EndCrystalEntity;
-import net.minecraft.entity.projectile.FireworkRocketEntity;
+import net.minecraft.entity.EnderEyeEntity;
+import net.minecraft.entity.decoration.EnderCrystalEntity;
+import net.minecraft.entity.FireworkEntity;
 import net.minecraft.entity.projectile.TridentEntity;
-import net.minecraft.entity.projectile.thrown.EggEntity;
-import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
-import net.minecraft.entity.projectile.thrown.ExperienceBottleEntity;
-import net.minecraft.entity.projectile.thrown.PotionEntity;
-import net.minecraft.entity.projectile.thrown.SnowballEntity;
+import net.minecraft.entity.thrown.ThrownThrownEggEntity;
+import net.minecraft.entity.thrown.ThrownEnderpearlEntity;
+import net.minecraft.entity.thrown.ThrownThrownExperienceBottleEntity;
+import net.minecraft.entity.thrown.ThrownThrownPotionEntity;
+import net.minecraft.entity.thrown.SnowballEntity;
 import net.minecraft.entity.vehicle.AbstractMinecartEntity;
 import net.minecraft.network.packet.s2c.play.EntityS2CPacket;
 import net.minecraft.network.packet.s2c.play.EntitySpawnS2CPacket;
@@ -39,11 +39,11 @@ public class Entities {
     public static final int WINDCHARGE = 3;
 
     private static boolean isThrowable(Entity entity) {
-        return entity instanceof EggEntity
-                || entity instanceof EnderPearlEntity
-                || entity instanceof ExperienceBottleEntity
-                || entity instanceof EyeOfEnderEntity
-                || entity instanceof PotionEntity
+        return entity instanceof ThrownEggEntity
+                || entity instanceof ThrownEnderpearlEntity
+                || entity instanceof ThrownExperienceBottleEntity
+                || entity instanceof EnderEyeEntity
+                || entity instanceof ThrownPotionEntity
                 || entity instanceof SnowballEntity;
     }
 
@@ -86,12 +86,12 @@ public class Entities {
                 boolean shouldRemove = false;
                 int maxTime = 5000;
 
-                if (entities[i] instanceof EndCrystalEntity) {
+                if (entities[i] instanceof EnderCrystalEntity) {
                     if (JsonConfig.config != null && JsonConfig.config.crystals != null && JsonConfig.config.crystals.autoDestroy != null && JsonConfig.config.crystals.autoDestroy.maxTime != null) {
                         maxTime = JsonConfig.config.crystals.autoDestroy.maxTime;
                     }
                     shouldRemove = (now - timestamps[i] >= maxTime) && timestamps[i] != 0;
-                } else if (entities[i] instanceof FireworkRocketEntity) {
+                } else if (entities[i] instanceof FireworkEntity) {
                     if (JsonConfig.config != null && JsonConfig.config.firework != null && JsonConfig.config.firework.maxTime != null) {
                         maxTime = JsonConfig.config.firework.maxTime;
                     }

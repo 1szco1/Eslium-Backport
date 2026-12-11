@@ -5,7 +5,7 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.decoration.EndCrystalEntity;
+import net.minecraft.entity.decoration.EnderCrystalEntity;
 import net.minecraft.network.Packet;
 import net.minecraft.network.packet.s2c.play.EntitySpawnS2CPacket;
 
@@ -31,8 +31,8 @@ public class Rollback {
                 realEntity = clientLevel.getEntityById(realClientboundAddEntityPacket.getId());
             }
 
-            if (entity instanceof EndCrystalEntity && realEntity instanceof EndCrystalEntity) {
-                ((EndCrystalEntity) realEntity).endCrystalAge = ((EndCrystalEntity) entity).endCrystalAge;
+            if (entity instanceof EnderCrystalEntity && realEntity instanceof EnderCrystalEntity) {
+                ((EnderCrystalEntity) realEntity).endCrystalAge = ((EnderCrystalEntity) entity).endCrystalAge;
             }
             clientLevel.removeEntity(clientboundAddEntityPacket.getId());
         }

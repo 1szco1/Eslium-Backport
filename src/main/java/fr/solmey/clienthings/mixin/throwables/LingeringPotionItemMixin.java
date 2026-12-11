@@ -4,7 +4,7 @@ import fr.solmey.clienthings.config.JsonConfig;
 import fr.solmey.clienthings.util.Entities;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.thrown.PotionEntity;
+import net.minecraft.entity.thrown.ThrownThrownPotionEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.LingeringPotionItem;
 import net.minecraft.util.Hand;
@@ -22,7 +22,7 @@ public class LingeringPotionItemMixin {
         if (JsonConfig.config.throwables.enabled && JsonConfig.shouldWork(JsonConfig.config.throwables.servers)) {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
-                PotionEntity potion = new PotionEntity(world, user);
+                ThrownPotionEntity potion = new ThrownPotionEntity(world, user);
                 potion.setItem(stack);
                 potion.setProperties(user, user.pitch, user.yaw, -20.0F, 0.5F, 1.0F);
 

@@ -7,7 +7,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.decoration.EndCrystalEntity;
+import net.minecraft.entity.decoration.EnderCrystalEntity;
 import net.minecraft.item.EndCrystalItem;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.util.ActionResult;
@@ -45,7 +45,7 @@ public abstract class EndCrystalItemMixin {
                     for (Entity entity : list) {
                         // Skip crystals that have been destroyed, are pending destruction or are
                         // temporarily hidden during rapid spam
-                        if (entity instanceof EndCrystalEntity && (entity.removed || !entity.isAlive() || Entities.has(entity, Entities.TO_DESTROY) || CrystalHandler.isHidden(entity))) {
+                        if (entity instanceof EnderCrystalEntity && (entity.removed || !entity.isAlive() || Entities.has(entity, Entities.TO_DESTROY) || CrystalHandler.isHidden(entity))) {
                             continue;
                         }
                         hasObstacle = true;
@@ -54,15 +54,15 @@ public abstract class EndCrystalItemMixin {
                     if (hasObstacle) {
                         return;
                     } else {
-                        EndCrystalEntity endCrystalEntity = new EndCrystalEntity(world, d + 0.5, e, f + 0.5);
+                        EnderCrystalEntity endCrystalEntity = new EnderCrystalEntity(world, d + 0.5, e, f + 0.5);
                         endCrystalEntity.setShowBottom(false);
-                        EndCrystalEntity initialEndCrystalEntity = new EndCrystalEntity(world, d + 0.5, e, f + 0.5);
-                        initialEndCrystalEntity.setShowBottom(false);
+                        EnderCrystalEntity initialEnderCrystalEntity = new EnderCrystalEntity(world, d + 0.5, e, f + 0.5);
+                        initialEnderCrystalEntity.setShowBottom(false);
                         int fakeId = Entities.getNextFakeId();
                         endCrystalEntity.setEntityId(fakeId);
-                        initialEndCrystalEntity.setEntityId(fakeId);
+                        initialEnderCrystalEntity.setEntityId(fakeId);
                         ((ClientWorld)world).addEntity(fakeId, endCrystalEntity);
-                        Entities.set(System.currentTimeMillis(), endCrystalEntity, initialEndCrystalEntity, Entities.FAKE);
+                        Entities.set(System.currentTimeMillis(), endCrystalEntity, initialEnderCrystalEntity, Entities.FAKE);
                     }
                 }
             }

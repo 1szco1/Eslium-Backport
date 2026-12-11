@@ -3,7 +3,7 @@ package fr.solmey.clienthings.mixin.throwables;
 import fr.solmey.clienthings.config.JsonConfig;
 import fr.solmey.clienthings.util.Entities;
 import net.minecraft.client.world.ClientWorld;
-import net.minecraft.entity.EyeOfEnderEntity;
+import net.minecraft.entity.EnderEyeEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.EnderEyeItem;
 import net.minecraft.item.ItemStack;
@@ -24,7 +24,7 @@ public class EyeOfEnderItemMixin {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
                 BlockPos pos = new BlockPos(user.getX(), user.getY(), user.getZ());
-                EyeOfEnderEntity eye = new EyeOfEnderEntity(world, user.getX(), user.getY() + user.getStandingEyeHeight() - 0.25, user.getZ());
+                EnderEyeEntity eye = new EnderEyeEntity(world, user.getX(), user.getY() + user.getStandingEyeHeight() - 0.25, user.getZ());
                 eye.initTargetPos(pos);
 
                 int fakeId = Entities.getNextFakeId();

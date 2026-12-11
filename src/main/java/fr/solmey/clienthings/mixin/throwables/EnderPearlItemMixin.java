@@ -4,7 +4,7 @@ import fr.solmey.clienthings.config.JsonConfig;
 import fr.solmey.clienthings.util.Entities;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
+import net.minecraft.entity.thrown.ThrownEnderpearlEntity;
 import net.minecraft.item.EnderPearlItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
@@ -22,7 +22,7 @@ public class EnderPearlItemMixin {
         if (JsonConfig.config.throwables.enabled && JsonConfig.shouldWork(JsonConfig.config.throwables.servers)) {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
-                EnderPearlEntity pearl = new EnderPearlEntity(world, user);
+                ThrownEnderpearlEntity pearl = new ThrownEnderpearlEntity(world, user);
                 pearl.setItem(stack);
                 pearl.setProperties(user, user.pitch, user.yaw, 0.0F, 1.5F, 1.0F);
 
