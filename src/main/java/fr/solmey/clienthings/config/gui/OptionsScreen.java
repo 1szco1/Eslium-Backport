@@ -28,7 +28,7 @@ public class OptionsScreen extends Screen {
     }
 
     public OptionsScreen addToggle(String label, Supplier<Boolean> get, Consumer<Boolean> set) {
-        this.rows.add((screen, x, y, w) -> screen.addDrawableChild(new Toggle(x, y, w, 20, Text.of(label), Boolean.TRUE.equals(get.get()), value -> {
+        this.rows.add((screen, x, y, w) -> screen.addDrawableChild(Toggle.create(x, y, w, 20, Text.of(label), Boolean.TRUE.equals(get.get()), value -> {
             set.accept(value);
             screen.changed();
         })));
@@ -57,7 +57,7 @@ public class OptionsScreen extends Screen {
             int buttonWidth = enabledGet == null ? w : w - 26;
             screen.addDrawableChild(ButtonWidget.builder(Text.of(label), button -> screen.client.setScreen(open.get())).dimensions(x, y, buttonWidth, 20).build());
             if (enabledGet != null) {
-                screen.addDrawableChild(new Toggle(x + w - 22, y, 20, 20, Text.of(""), Boolean.TRUE.equals(enabledGet.get()), value -> {
+                screen.addDrawableChild(Toggle.create(x + w - 22, y, 20, 20, Text.of(""), Boolean.TRUE.equals(enabledGet.get()), value -> {
                     enabledSet.accept(value);
                     screen.changed();
                 }));

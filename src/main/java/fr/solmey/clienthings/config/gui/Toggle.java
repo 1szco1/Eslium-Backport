@@ -6,19 +6,17 @@ import net.minecraft.text.Text;
 
 import java.util.function.Consumer;
 
-public class Toggle extends CheckboxWidget {
-    private final Consumer<Boolean> onChange;
-
-    public Toggle(int x, int y, int width, int height, Text message, boolean checked, Consumer<Boolean> onChange) {
-        super(x, y, message, MinecraftClient.getInstance().textRenderer, checked, CheckboxWidget.Callback.EMPTY);
-        this.onChange = onChange;
+public final class Toggle {
+    private Toggle() {
     }
 
-    @Override
-    public void onPress() {
-        super.onPress();
-        if (this.onChange != null) {
-            this.onChange.accept(this.isChecked());
-        }
+    public static CheckboxWidget create(int x, int y, int width, int height, Text message, boolean checked, Consumer<Boolean> onChange) {
+        return CheckboxWidget.builder(message, MinecraftClient.getInstance().textRenderer)
+                .pos(x, y)
+                .checked(checked)
+                .callback((checkbox, value) -> {
+                    if (onChange != null) onChange.accept(value);
+                })
+                .build();
     }
 }
