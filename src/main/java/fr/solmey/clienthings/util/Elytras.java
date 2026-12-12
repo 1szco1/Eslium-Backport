@@ -4,7 +4,6 @@ import fr.solmey.clienthings.config.JsonConfig;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.item.ElytraItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.util.Hand;
@@ -17,7 +16,7 @@ public class Elytras {
         if (player == null) return;
 
         ItemStack chestStack = player.getEquippedStack(EquipmentSlot.CHEST);
-        if (chestStack.getItem() == Items.ELYTRA && ElytraItem.isUsable(chestStack)) {
+        if (chestStack.getItem() == Items.ELYTRA && chestStack.getMaxDamage() - chestStack.getDamage() > 1) {
             player.startFallFlying();
         }
     }

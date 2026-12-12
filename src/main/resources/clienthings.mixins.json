@@ -14,7 +14,6 @@
     "anchors.WorldRendererMixin",
     "consumables.LivingEntityMixin",
     "consumables.FoodComponentMixin",
-    "consumables.ChorusFruitItemMixin",
     "consumables.PotionItemMixin",
     "crystals.EndCrystalEntityMixin",
     "crystals.EndCrystalItemMixin",
