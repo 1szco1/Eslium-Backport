@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class RespawnAnchorBlockMixin {
 
     @Inject(method = "onUse", at = @At("HEAD"))
-    private void onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit, CallbackInfoReturnable<ActionResult> cir) {
+    private void onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit, CallbackInfoReturnable<ActionResult> cir) {
         if (!world.isClient) return;
         if (JsonConfig.config == null || JsonConfig.config.anchors == null || !Boolean.TRUE.equals(JsonConfig.config.anchors.enabled)) return;
         if (!JsonConfig.shouldWork(JsonConfig.config.anchors.servers)) return;
@@ -39,7 +39,7 @@ public class RespawnAnchorBlockMixin {
         ItemStack offHandStack = player.getStackInHand(Hand.OFF_HAND);
         boolean holdingGlowstoneMainHand = mainHandStack.getItem() == Items.GLOWSTONE;
         boolean holdingGlowstoneOffHand = offHandStack.getItem() == Items.GLOWSTONE;
-        boolean isGlowstoneInteraction = holdingGlowstoneMainHand || (hand == Hand.OFF_HAND && holdingGlowstoneOffHand);
+        boolean isGlowstoneInteraction = holdingGlowstoneMainHand || holdingGlowstoneOffHand;
 
         int currentCharges = state.get(RespawnAnchorBlock.CHARGES);
 
