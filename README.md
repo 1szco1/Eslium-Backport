@@ -16,6 +16,23 @@
 
 </center>
 
+## Supported Minecraft versions
+
+Eslium Backport builds one jar per Minecraft version line from the same source tree. Published so far:
+
+| Version | Anchor ghosting | Swap prediction |
+|---------|-----------------|-----------------|
+| 1.14.4 | no (no respawn anchor in 1.14) | no (no clickSlot API in 1.14) |
+| 1.15.2 | no (no respawn anchor in 1.15) | yes |
+| 1.16.5 | yes | yes |
+| 1.17.1 | yes | yes |
+| 1.18.2 | yes | yes |
+| 1.19.4 | yes | yes |
+| 1.20.1 | yes | yes |
+| 1.21.11 | yes | yes |
+
+Downloads are on [Modrinth](https://modrinth.com/project/5gn0R1Gq) and in the GitHub Releases, one release per version. 1.13 is not supported because Fabric does not exist for it. More version lines (1.20.4 through 26.4) are being added.
+
 ## What's Eslium ?
 
 Eslium is a project to predict more things client-side.
@@ -65,13 +82,11 @@ When using an end crystal on obisidian or bedrock, the spawn of the end crystal 
 
 ## Prediction coverage
 
-Added in both builds: Anchors, Consumables, Crossbow, Ender Pearls, Firework rocket, Fishing Rod, Item frame, Armor Stand, Potion Effects, Potions, Snowball, Spawn Eggs, Trident, Egg, Bottle o' Enchanting.
+Available on every build: Consumables, Crossbow, Ender Pearls, Firework rocket, Fishing Rod, Item frame, Armor Stand, Potion Effects, Potions, Snowball, Spawn Eggs, Trident, Egg, Bottle o' Enchanting, Minecart, End Crystal, Bed.
 
-Added in 1.16.5 only: Bed.
+Ghost anchors need 1.17 or newer. Inventory swap prediction needs 1.15 or newer. Wind charge is 1.21.11 only.
 
-Added in 1.21.11 only: Wind charge.
-
-Not added: Cooldowns, Dyes, Jukebox, Note block, Lunge enchant, Cushion, Pickup entities, Pick Block, Cactus damage, Lead, Boat, Interfaces, Void damage, Game mode change, Tchat, Crafting, Scaffolding, Knockback, Fall damage, Elytra, Swap, Entity pose, Inventory, Weapons, Experience, Sounds.
+Not added: Cooldowns, Dyes, Jukebox, Note block, Lunge enchant, Cushion, Pickup entities, Pick Block, Cactus damage, Lead, Boat, Interfaces, Void damage, Game mode change, Tchat, Crafting, Scaffolding, Knockback, Fall damage, Elytra, Entity pose, Inventory, Weapons, Experience, Sounds.
 
 
 ## Configuration
