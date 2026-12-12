@@ -39,7 +39,7 @@ public class RespawnAnchorBlockMixin {
         ItemStack offHandStack = player.getStackInHand(Hand.OFF_HAND);
         boolean holdingGlowstoneMainHand = mainHandStack.getItem() == Items.GLOWSTONE;
         boolean holdingGlowstoneOffHand = offHandStack.getItem() == Items.GLOWSTONE;
-        boolean isGlowstoneInteraction = holdingGlowstoneMainHand || (hand == Hand.OFF_HAND && holdingGlowstoneOffHand);
+        boolean isGlowstoneInteraction = holdingGlowstoneMainHand || holdingGlowstoneOffHand;
 
         int currentCharges = state.get(RespawnAnchorBlock.CHARGES);
 
