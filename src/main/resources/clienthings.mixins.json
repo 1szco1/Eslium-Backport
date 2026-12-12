@@ -16,7 +16,6 @@
     "consumables.FoodComponentMixin",
     "consumables.ChorusFruitItemMixin",
     "consumables.PotionItemMixin",
-    "consumables.EnchantedGoldenAppleItemMixin",
     "crystals.EndCrystalEntityMixin",
     "crystals.EndCrystalItemMixin",
     "crystals.EntityAccessor",

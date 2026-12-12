@@ -5,8 +5,6 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.PotionItem;
-import net.minecraft.potion.Potion;
-import net.minecraft.potion.PotionUtil;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,9 +18,9 @@ public class PotionItemMixin {
         if (JsonConfig.config.consumables.enabled && JsonConfig.shouldWork(JsonConfig.config.consumables.servers)) {
             if (world.isClient) {
                 // Predict potion effects client-side
-                Potion potion = PotionUtil.getPotion(stack);
-                for (StatusEffectInstance effect : potion.getEffects()) {
-                    user.addStatusEffect(new StatusEffectInstance(effect));
+                net.minecraft.component.type.PotionContentsComponent contents = stack.get(net.minecraft.component.DataComponentTypes.POTION_CONTENTS);
+                if (contents != null) {
+                    contents.forEachEffect(effect -> user.addStatusEffect(new StatusEffectInstance(effect)));
                 }
             }
         }
