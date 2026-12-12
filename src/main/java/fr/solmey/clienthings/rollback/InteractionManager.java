@@ -34,7 +34,7 @@ public class InteractionManager {
         for (Map.Entry<Long, Packet<?>> entry : Data.extractedToBeValidedPackets.entries()) {
             Packet<?> packet = entry.getValue();
             if (packet instanceof EntitySpawnS2CPacket) {
-                ids.add(((EntitySpawnS2CPacket) packet).getId());
+                ids.add(((EntitySpawnS2CPacket) packet).getEntityId());
             }
         }
 
@@ -57,7 +57,7 @@ public class InteractionManager {
         for (Map.Entry<Long, Packet<?>> entry : Data.extractedToBeValidedPackets.entries()) {
             Packet<?> packet = entry.getValue();
             if (packet instanceof EntitySpawnS2CPacket) {
-                Entity entity = clientLevel.getEntityById(((EntitySpawnS2CPacket) packet).getId());
+                Entity entity = clientLevel.getEntityById(((EntitySpawnS2CPacket) packet).getEntityId());
                 if (entity != null && !anticheatBypassEntities.contains(entity)) {
                     anticheatBypassEntities.add(entity);
                     clientLevel.removeEntity(entity.getId(), net.minecraft.entity.Entity.RemovalReason.DISCARDED);
