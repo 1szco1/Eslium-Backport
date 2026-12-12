@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "clienthings",
   "version": "${version}",
-  "name": "ClienThings 1.21.5",
+  "name": "ClienThings 1.21.8",
   "description": "Backport of Eslium - Predicts server actions client-side to compensate for ping",
   "authors": [
     "Solmey (original)",
@@ -28,7 +28,7 @@
   ],
   "depends": {
     "fabricloader": ">=0.14.0",
-    "minecraft": ">=1.21.5 <1.21.6",
+    "minecraft": ">=1.21.6 <1.21.9",
     "java": ">=21"
   },
   "recommends": {
