@@ -1,5 +1,6 @@
 package fr.solmey.clienthings.mixin.interactables;
 
+import net.minecraft.item.ItemStack;
 import fr.solmey.clienthings.config.JsonConfig;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.TntBlock;
@@ -14,11 +15,11 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(TntBlock.class)
 public class TntBlockMixin {
-    @Inject(method = "onUse", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "onUseWithItem", at = @At("HEAD"), cancellable = true)
     private void onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit, CallbackInfoReturnable<ActionResult> cir) {
         if (JsonConfig.config.interactables.enabled && JsonConfig.shouldWork(JsonConfig.config.interactables.servers)) {
             if (world.isClient() && world instanceof ClientWorld) {
