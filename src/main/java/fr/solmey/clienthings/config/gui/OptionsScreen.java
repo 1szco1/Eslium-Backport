@@ -48,14 +48,14 @@ public class OptionsScreen extends Screen {
     }
 
     public OptionsScreen addAction(String label, Runnable action) {
-        this.rows.add((screen, x, y, w) -> screen.addDrawableChild(new ButtonWidget(x, y, w, 20, Text.of(label), button -> action.run(), ButtonWidget.DEFAULT_NARRATION_SUPPLIER)));
+        this.rows.add((screen, x, y, w) -> screen.addDrawableChild(ButtonWidget.builder(Text.of(label), button -> action.run()).dimensions(x, y, w, 20).build()));
         return this;
     }
 
     public OptionsScreen addNav(String label, Supplier<Boolean> enabledGet, Consumer<Boolean> enabledSet, Supplier<Screen> open) {
         this.rows.add((screen, x, y, w) -> {
             int buttonWidth = enabledGet == null ? w : w - 26;
-            screen.addDrawableChild(new ButtonWidget(x, y, buttonWidth, 20, Text.of(label), button -> screen.client.setScreen(open.get()), ButtonWidget.DEFAULT_NARRATION_SUPPLIER));
+            screen.addDrawableChild(ButtonWidget.builder(Text.of(label), button -> screen.client.setScreen(open.get())).dimensions(x, y, buttonWidth, 20).build());
             if (enabledGet != null) {
                 screen.addDrawableChild(new Toggle(x + w - 22, y, 20, 20, Text.of(""), Boolean.TRUE.equals(enabledGet.get()), value -> {
                     enabledSet.accept(value);
@@ -95,7 +95,7 @@ public class OptionsScreen extends Screen {
 
     private void rebuild() {
         this.clearChildren();
-        addDrawableChild(new ButtonWidget(this.width / 2 - 60, this.height - 28, 120, 20, Text.of("Done"), button -> this.close(), ButtonWidget.DEFAULT_NARRATION_SUPPLIER));
+        addDrawableChild(ButtonWidget.builder(Text.of("Done"), button -> this.close()).dimensions(this.width / 2 - 60, this.height - 28, 120, 20).build());
 
         int top = listTop();
         int bottom = listBottom();
