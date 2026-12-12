@@ -60,7 +60,7 @@ public class UseItemOnPacket {
 
             if (
                 !itemStack.isEmpty() &&
-                !player.getItemCooldownManager().isCoolingDown(itemStack.getItem())
+                !player.getItemCooldownManager().isCoolingDown(itemStack)
             ) {
                 ItemUsageContext context = new ItemUsageContext(
                     player,

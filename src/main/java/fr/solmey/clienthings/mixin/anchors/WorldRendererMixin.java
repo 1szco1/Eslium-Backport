@@ -43,7 +43,7 @@ public class WorldRendererMixin {
         for (BlockPos pos : positions) {
             matrices.push();
             matrices.translate(pos.getX() - cam.x, pos.getY() - cam.y, pos.getZ() - cam.z);
-            WorldRenderer.drawBox(matrices, consumer, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.7F, 0.2F, 0.9F, 0.6F);
+            net.minecraft.client.render.VertexRendering.drawBox(matrices, consumer, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.7F, 0.2F, 0.9F, 0.6F);
             matrices.pop();
         }
     }

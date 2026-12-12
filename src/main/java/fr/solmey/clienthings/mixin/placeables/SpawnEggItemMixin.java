@@ -27,11 +27,11 @@ public class SpawnEggItemMixin {
         if (JsonConfig.config.placeables.enabled && JsonConfig.shouldWork(JsonConfig.config.placeables.servers)) {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
-                EntityType<?> type = ((SpawnEggItem)(Object)this).getEntityType(stack);
+                EntityType<?> type = ((SpawnEggItem)(Object)this).getEntityType(world.getRegistryManager(), stack);
                 if (type != null) {
                     BlockHitResult hit = (BlockHitResult) user.raycast(5.0, 0.0F, false);
                     BlockPos pos = hit.getBlockPos().offset(hit.getSide());
-                    Entity entity = type.create(world);
+                    Entity entity = type.create(world, net.minecraft.entity.SpawnReason.SPAWN_ITEM_USE);
                     if (entity != null) {
                         entity.updatePosition(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
                         entity.setYaw(user.getYaw());

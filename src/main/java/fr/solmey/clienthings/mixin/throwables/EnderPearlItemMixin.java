@@ -22,8 +22,7 @@ public class EnderPearlItemMixin {
         if (JsonConfig.config.throwables.enabled && JsonConfig.shouldWork(JsonConfig.config.throwables.servers)) {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
-                EnderPearlEntity pearl = new EnderPearlEntity(world, user);
-                pearl.setItem(stack);
+                EnderPearlEntity pearl = new EnderPearlEntity(world, user, stack);
                 pearl.setVelocity(user, user.getPitch(), user.getYaw(), 0.0F, 1.5F, 1.0F);
 
                 int fakeId = Entities.getNextFakeId();

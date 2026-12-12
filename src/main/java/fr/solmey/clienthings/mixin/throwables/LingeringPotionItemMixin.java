@@ -22,8 +22,7 @@ public class LingeringPotionItemMixin {
         if (JsonConfig.config.throwables.enabled && JsonConfig.shouldWork(JsonConfig.config.throwables.servers)) {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
-                PotionEntity potion = new PotionEntity(world, user);
-                potion.setItem(stack);
+                PotionEntity potion = new PotionEntity(world, user, stack);
                 potion.setVelocity(user, user.getPitch(), user.getYaw(), -20.0F, 0.5F, 1.0F);
 
                 int fakeId = Entities.getNextFakeId();

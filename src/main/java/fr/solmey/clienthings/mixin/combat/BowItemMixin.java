@@ -20,7 +20,7 @@ public class BowItemMixin {
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
     private void use(World world, PlayerEntity user, Hand hand, CallbackInfoReturnable<ActionResult> cir) {
         if (JsonConfig.config.combat.enabled && JsonConfig.shouldWork(JsonConfig.config.combat.servers)) {
-            if (world instanceof ClientWorld && !user.getItemCooldownManager().isCoolingDown(net.minecraft.item.Items.BOW)) {
+            if (world instanceof ClientWorld && !user.getItemCooldownManager().isCoolingDown(user.getStackInHand(hand))) {
                 // Bow charging is handled via onStoppedUsing, prediction happens on release
             }
         }

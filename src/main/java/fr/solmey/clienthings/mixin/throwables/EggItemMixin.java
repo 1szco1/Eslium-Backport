@@ -22,8 +22,7 @@ public class EggItemMixin {
         if (JsonConfig.config.throwables.enabled && JsonConfig.shouldWork(JsonConfig.config.throwables.servers)) {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
-                EggEntity egg = new EggEntity(world, user);
-                egg.setItem(stack);
+                EggEntity egg = new EggEntity(world, user, stack);
                 egg.setVelocity(user, user.getPitch(), user.getYaw(), 0.0F, 1.5F, 1.0F);
 
                 int fakeId = Entities.getNextFakeId();

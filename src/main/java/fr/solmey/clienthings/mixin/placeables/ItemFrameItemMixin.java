@@ -23,7 +23,7 @@ public class ItemFrameItemMixin {
             if (cir.getReturnValue() == ActionResult.SUCCESS && context.getWorld() instanceof ClientWorld) {
                 ItemStack stack = context.getStack();
                 // Check if this is an item frame (ITEM_FRAME item)
-                if (stack.getItem().toString().contains("item_frame") || stack.getTranslationKey().contains("item_frame")) {
+                if (stack.getItem().toString().contains("item_frame") || stack.getItem().getTranslationKey().contains("item_frame")) {
                     Direction side = context.getSide();
                     ItemFrameEntity frame = new ItemFrameEntity(context.getWorld(), context.getBlockPos().offset(side), side);
 

@@ -22,8 +22,7 @@ public class SnowballItemMixin {
         if (JsonConfig.config.throwables.enabled && JsonConfig.shouldWork(JsonConfig.config.throwables.servers)) {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
-                SnowballEntity snowball = new SnowballEntity(world, user);
-                snowball.setItem(stack);
+                SnowballEntity snowball = new SnowballEntity(world, user, stack);
                 snowball.setVelocity(user, user.getPitch(), user.getYaw(), 0.0F, 1.5F, 1.0F);
 
                 int fakeId = Entities.getNextFakeId();

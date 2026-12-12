@@ -22,8 +22,7 @@ public class ExperienceBottleItemMixin {
         if (JsonConfig.config.throwables.enabled && JsonConfig.shouldWork(JsonConfig.config.throwables.servers)) {
             if (world instanceof ClientWorld) {
                 ItemStack stack = user.getStackInHand(hand);
-                ExperienceBottleEntity bottle = new ExperienceBottleEntity(world, user);
-                bottle.setItem(stack);
+                ExperienceBottleEntity bottle = new ExperienceBottleEntity(world, user, stack);
                 bottle.setVelocity(user, user.getPitch(), user.getYaw(), -20.0F, 0.7F, 1.0F);
 
                 int fakeId = Entities.getNextFakeId();
