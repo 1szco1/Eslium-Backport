@@ -25,7 +25,7 @@ public class EyeOfEnderItemMixin {
                 ItemStack stack = user.getStackInHand(hand);
                 BlockPos pos = BlockPos.ofFloored(user.getX(), user.getY(), user.getZ());
                 EyeOfEnderEntity eye = new EyeOfEnderEntity(world, user.getX(), user.getY() + user.getStandingEyeHeight() - 0.25, user.getZ());
-                eye.initTargetPos(pos);
+                eye.initTargetPos(net.minecraft.util.math.Vec3d.ofCenter(pos));
 
                 int fakeId = Entities.getNextFakeId();
                 eye.setId(fakeId);
