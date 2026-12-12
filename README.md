@@ -18,7 +18,7 @@
 
 ## Supported Minecraft versions
 
-Eslium Backport builds one jar per Minecraft version line from the same source tree. Published so far:
+Eslium builds one jar per Minecraft version line from the same source tree, all on Fabric:
 
 | Version | Anchor ghosting | Swap prediction |
 |---------|-----------------|-----------------|
@@ -29,9 +29,20 @@ Eslium Backport builds one jar per Minecraft version line from the same source t
 | 1.18.2 | yes | yes |
 | 1.19.4 | yes | yes |
 | 1.20.1 | yes | yes |
+| 1.20.4 | yes | yes |
+| 1.20.6 | yes | yes |
+| 1.21.1 | yes | yes |
+| 1.21.4 | yes | yes |
+| 1.21.5 | yes | yes |
+| 1.21.8 | yes | yes |
+| 1.21.10 | yes | yes |
 | 1.21.11 | yes | yes |
+| 26.1.2 | yes | yes |
+| 26.2 | yes | yes |
+| 26.3 | yes | yes |
+| 26.4 | yes | yes |
 
-Downloads are on [Modrinth](https://modrinth.com/project/5gn0R1Gq) and in the GitHub Releases, one release per version. 1.13 is not supported because Fabric does not exist for it. More version lines (1.20.4 through 26.4) are being added.
+Downloads are on [Modrinth](https://modrinth.com/project/5gn0R1Gq) and in the [GitHub Releases](https://github.com/1szco1/Eslium-Backport/releases), one release per version. 1.13 is not supported because Fabric does not exist for it.
 
 ## What's Eslium ?
 
