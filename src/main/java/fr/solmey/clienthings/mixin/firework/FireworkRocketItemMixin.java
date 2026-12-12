@@ -27,7 +27,7 @@ public class FireworkRocketItemMixin {
 
                 int fakeId = Entities.getNextFakeId();
                 firework.setId(fakeId);
-                ((ClientWorld) world).addEntity(fakeId, firework);
+                ((ClientWorld) world).addEntity(firework);
                 Entities.set(System.currentTimeMillis(), firework, firework, Entities.FAKE);
             }
         }

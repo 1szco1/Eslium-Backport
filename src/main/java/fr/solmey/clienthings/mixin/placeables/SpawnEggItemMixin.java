@@ -38,7 +38,7 @@ public class SpawnEggItemMixin {
 
                         int fakeId = Entities.getNextFakeId();
                         entity.setId(fakeId);
-                        ((ClientWorld) world).addEntity(fakeId, entity);
+                        ((ClientWorld) world).addEntity(entity);
                         Entities.set(System.currentTimeMillis(), entity, entity, Entities.FAKE);
                     }
                 }

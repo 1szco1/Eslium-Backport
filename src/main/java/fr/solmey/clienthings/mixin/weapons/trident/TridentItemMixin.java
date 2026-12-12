@@ -25,7 +25,7 @@ public class TridentItemMixin {
                 TridentEntity trident = new TridentEntity(world, user, stack);
                 trident.setVelocity(user, user.getPitch(), user.getYaw(), 0.0F, 2.5F, 1.0F);
 
-                ((ClientWorld)world).addEntity(trident.getId(), trident);
+                ((ClientWorld)world).addEntity(trident);
                 Entities.set(System.currentTimeMillis(), trident, trident, Entities.FAKE);
             }
         }

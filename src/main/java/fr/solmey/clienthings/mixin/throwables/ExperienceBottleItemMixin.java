@@ -28,7 +28,7 @@ public class ExperienceBottleItemMixin {
 
                 int fakeId = Entities.getNextFakeId();
                 bottle.setId(fakeId);
-                ((ClientWorld) world).addEntity(fakeId, bottle);
+                ((ClientWorld) world).addEntity(bottle);
                 Entities.set(System.currentTimeMillis(), bottle, bottle, Entities.FAKE);
             }
         }

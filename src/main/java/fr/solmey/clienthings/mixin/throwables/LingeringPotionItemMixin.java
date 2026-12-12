@@ -28,7 +28,7 @@ public class LingeringPotionItemMixin {
 
                 int fakeId = Entities.getNextFakeId();
                 potion.setId(fakeId);
-                ((ClientWorld) world).addEntity(fakeId, potion);
+                ((ClientWorld) world).addEntity(potion);
                 Entities.set(System.currentTimeMillis(), potion, potion, Entities.FAKE);
             }
         }

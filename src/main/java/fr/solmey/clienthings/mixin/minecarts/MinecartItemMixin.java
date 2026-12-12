@@ -44,7 +44,7 @@ public abstract class MinecartItemMixin {
 
                 int fakeId = Entities.getNextFakeId();
                 abstractMinecartEntity.setId(fakeId);
-                clientWorld.addEntity(fakeId, abstractMinecartEntity);
+                clientWorld.addEntity(abstractMinecartEntity);
                 Entities.set(System.currentTimeMillis(), abstractMinecartEntity, initialAbstractMinecartEntity, Entities.FAKE);
             }
         }

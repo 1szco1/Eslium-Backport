@@ -28,7 +28,7 @@ public class EnderPearlItemMixin {
 
                 int fakeId = Entities.getNextFakeId();
                 pearl.setId(fakeId);
-                ((ClientWorld) world).addEntity(fakeId, pearl);
+                ((ClientWorld) world).addEntity(pearl);
                 Entities.set(System.currentTimeMillis(), pearl, pearl, Entities.FAKE);
             }
         }

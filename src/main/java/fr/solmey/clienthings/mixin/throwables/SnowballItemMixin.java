@@ -28,7 +28,7 @@ public class SnowballItemMixin {
 
                 int fakeId = Entities.getNextFakeId();
                 snowball.setId(fakeId);
-                ((ClientWorld) world).addEntity(fakeId, snowball);
+                ((ClientWorld) world).addEntity(snowball);
                 Entities.set(System.currentTimeMillis(), snowball, snowball, Entities.FAKE);
             }
         }

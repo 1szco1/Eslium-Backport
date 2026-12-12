@@ -41,7 +41,7 @@ public class InteractionManager {
         for (Entity entity : anticheatBypassEntities) {
             int id = entity.getId();
             if (ids.contains(id) && clientLevel.getEntityById(id) == null) {
-                clientLevel.addEntity(id, entity);
+                clientLevel.addEntity(entity);
                 ((fr.solmey.clienthings.mixin.entity.EntityAccessor) entity).clienthings$unsetRemoved();
             }
         }

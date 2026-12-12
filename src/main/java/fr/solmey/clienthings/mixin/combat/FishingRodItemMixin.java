@@ -27,7 +27,7 @@ public class FishingRodItemMixin {
 
                     int fakeId = Entities.getNextFakeId();
                     bobber.setId(fakeId);
-                    ((ClientWorld) world).addEntity(fakeId, bobber);
+                    ((ClientWorld) world).addEntity(bobber);
                     Entities.set(System.currentTimeMillis(), bobber, bobber, Entities.FAKE);
                 }
             }

@@ -29,7 +29,7 @@ public class ItemFrameItemMixin {
 
                     int fakeId = Entities.getNextFakeId();
                     frame.setId(fakeId);
-                    ((ClientWorld) context.getWorld()).addEntity(fakeId, frame);
+                    ((ClientWorld) context.getWorld()).addEntity(frame);
                     Entities.set(System.currentTimeMillis(), frame, frame, Entities.FAKE);
                 }
             }

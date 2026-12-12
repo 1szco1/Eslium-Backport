@@ -39,7 +39,7 @@ public class CrossbowItemMixin {
 
                 int fakeId = Entities.getNextFakeId();
                 proj.setId(fakeId);
-                ((ClientWorld) world).addEntity(fakeId, proj);
+                ((ClientWorld) world).addEntity(proj);
                 Entities.set(System.currentTimeMillis(), proj, proj, Entities.FAKE);
             }
         }

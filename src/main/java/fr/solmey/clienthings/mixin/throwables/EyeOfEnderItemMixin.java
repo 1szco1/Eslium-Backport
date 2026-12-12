@@ -29,7 +29,7 @@ public class EyeOfEnderItemMixin {
 
                 int fakeId = Entities.getNextFakeId();
                 eye.setId(fakeId);
-                ((ClientWorld) world).addEntity(fakeId, eye);
+                ((ClientWorld) world).addEntity(eye);
                 Entities.set(System.currentTimeMillis(), eye, eye, Entities.FAKE);
             }
         }

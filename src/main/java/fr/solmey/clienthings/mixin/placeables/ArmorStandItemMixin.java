@@ -23,7 +23,7 @@ public class ArmorStandItemMixin {
 
                 int fakeId = Entities.getNextFakeId();
                 armorStand.setId(fakeId);
-                ((ClientWorld) context.getWorld()).addEntity(fakeId, armorStand);
+                ((ClientWorld) context.getWorld()).addEntity(armorStand);
                 Entities.set(System.currentTimeMillis(), armorStand, armorStand, Entities.FAKE);
             }
         }

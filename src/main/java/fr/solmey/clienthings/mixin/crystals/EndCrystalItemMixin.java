@@ -61,7 +61,7 @@ public abstract class EndCrystalItemMixin {
                         int fakeId = Entities.getNextFakeId();
                         endCrystalEntity.setId(fakeId);
                         initialEndCrystalEntity.setId(fakeId);
-                        ((ClientWorld)world).addEntity(fakeId, endCrystalEntity);
+                        ((ClientWorld)world).addEntity(endCrystalEntity);
                         Entities.set(System.currentTimeMillis(), endCrystalEntity, initialEndCrystalEntity, Entities.FAKE);
                     }
                 }
