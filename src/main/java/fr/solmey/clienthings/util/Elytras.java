@@ -17,7 +17,7 @@ public class Elytras {
 
         ItemStack chestStack = player.getEquippedStack(EquipmentSlot.CHEST);
         if (chestStack.getItem() == Items.ELYTRA && chestStack.getMaxDamage() - chestStack.getDamage() > 1) {
-            player.startFallFlying();
+            player.startGliding();
         }
     }
 

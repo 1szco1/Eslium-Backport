@@ -35,14 +35,9 @@ public class AnchorBuffer {
 
     public static void handleExplosion(ExplosionS2CPacket packet) {
         if (packet == null) return;
-        if (packet.getAffectedBlocks() != null) {
-            for (BlockPos pos : packet.getAffectedBlocks()) {
-                removeInteracted(pos);
-            }
-        }
-        double px = packet.getX();
-        double py = packet.getY();
-        double pz = packet.getZ();
+        double px = packet.center().x;
+        double py = packet.center().y;
+        double pz = packet.center().z;
         interacted.keySet().removeIf(pos -> new net.minecraft.util.math.Vec3d(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5).squaredDistanceTo(px, py, pz) <= 16.0);
     }
 
