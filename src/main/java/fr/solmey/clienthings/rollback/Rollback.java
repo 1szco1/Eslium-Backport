@@ -26,15 +26,15 @@ public class Rollback {
                 realClientboundAddEntityPacket = (EntitySpawnS2CPacket) realPacket;
             }
 
-            entity = clientLevel.getEntityById(clientboundAddEntityPacket.getId());
+            entity = clientLevel.getEntityById(clientboundAddEntityPacket.getEntityId());
             if (realClientboundAddEntityPacket != null) {
-                realEntity = clientLevel.getEntityById(realClientboundAddEntityPacket.getId());
+                realEntity = clientLevel.getEntityById(realClientboundAddEntityPacket.getEntityId());
             }
 
             if (entity instanceof EndCrystalEntity && realEntity instanceof EndCrystalEntity) {
                 ((EndCrystalEntity) realEntity).endCrystalAge = ((EndCrystalEntity) entity).endCrystalAge;
             }
-            clientLevel.removeEntity(clientboundAddEntityPacket.getId(), net.minecraft.entity.Entity.RemovalReason.DISCARDED);
+            clientLevel.removeEntity(clientboundAddEntityPacket.getEntityId(), net.minecraft.entity.Entity.RemovalReason.DISCARDED);
         }
     }
 

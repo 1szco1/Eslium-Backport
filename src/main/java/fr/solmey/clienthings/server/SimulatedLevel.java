@@ -100,6 +100,6 @@ public class SimulatedLevel {
     }
 
     private static Packet<?> getAddEntityPacket(Entity entity) {
-        return new EntitySpawnS2CPacket(entity, 0);
+        return new EntitySpawnS2CPacket(entity, (net.minecraft.server.network.EntityTrackerEntry) null);
     }
 }

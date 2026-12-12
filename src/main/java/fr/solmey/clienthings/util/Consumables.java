@@ -18,7 +18,7 @@ public class Consumables {
 
         // 1.16.5: Use ItemStack methods directly
         if (stack.contains(net.minecraft.component.DataComponentTypes.FOOD)) {
-            player.getHungerManager().eat(stack);
+            player.getHungerManager().eat(stack.get(net.minecraft.component.DataComponentTypes.FOOD));
         }
     }
 
