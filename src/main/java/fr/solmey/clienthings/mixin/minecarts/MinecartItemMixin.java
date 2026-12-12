@@ -39,8 +39,11 @@ public abstract class MinecartItemMixin {
                 Vec3d vec3d = new Vec3d(blockPos.getX() + 0.5D, blockPos.getY() + 0.0625D + d, blockPos.getZ() + 0.5D);
 
                 // In 1.16.5, create default minecart entity
-                AbstractMinecartEntity abstractMinecartEntity = new MinecartEntity(net.minecraft.entity.EntityType.MINECART, clientWorld, vec3d.x, vec3d.y, vec3d.z);
-                AbstractMinecartEntity initialAbstractMinecartEntity = new MinecartEntity(net.minecraft.entity.EntityType.MINECART, clientWorld, vec3d.x, vec3d.y, vec3d.z);
+                AbstractMinecartEntity abstractMinecartEntity = new MinecartEntity(net.minecraft.entity.EntityType.MINECART, clientWorld);
+                AbstractMinecartEntity initialAbstractMinecartEntity = new MinecartEntity(net.minecraft.entity.EntityType.MINECART, clientWorld);
+
+                abstractMinecartEntity.setPosition(vec3d.x, vec3d.y, vec3d.z);
+                initialAbstractMinecartEntity.setPosition(vec3d.x, vec3d.y, vec3d.z);
 
                 int fakeId = Entities.getNextFakeId();
                 abstractMinecartEntity.setId(fakeId);
