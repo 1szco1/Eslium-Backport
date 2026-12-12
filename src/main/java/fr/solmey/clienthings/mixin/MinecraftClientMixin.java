@@ -58,9 +58,9 @@ public class MinecraftClientMixin {
     private void eslium$tickTAIL(CallbackInfo callback) {
         if (!ClienThings.shouldWork()) return;
         ClientPlayerEntity player = MinecraftClient.getInstance().player;
-        if (player == null || !(player.getWorld() instanceof ClientWorld)) return;
+        if (player == null || !(player.world instanceof ClientWorld)) return;
         if (!Data.hasPendingState()) return;
-        ClientWorld clientLevel = (ClientWorld) player.getWorld();
+        ClientWorld clientLevel = (ClientWorld) player.world;
 
         MixinMode.mixinMode = true;
         InteractionManager.showEntities();
@@ -104,7 +104,7 @@ public class MinecraftClientMixin {
 
             ClientPlayNetworkHandler connection = MinecraftClient.getInstance().getNetworkHandler();
 
-            if (connection != null && connection.getWorld() != null) {
+            if (connection != null && connection.world != null) {
                 for (Map.Entry<Long, Packet<?>> entry : Data.predictedPackets.entries()) {
                     Packet<?> packet = entry.getValue();
 

@@ -39,7 +39,7 @@ public class ClienThings implements ClientModInitializer {
         }
         // The handler holds its own world reference. During a disconnect or dimension
         // change it can be cleared while mc.world is still set; applying packets then NPEs.
-        if (mc.getNetworkHandler().getWorld() != mc.world) return false;
+        if (mc.getNetworkHandler().world != mc.world) return false;
 
         return JsonConfig.config != null && Boolean.TRUE.equals(JsonConfig.config.enabled);
     }

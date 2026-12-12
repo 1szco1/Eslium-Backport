@@ -22,8 +22,8 @@ public class CrystalHandler {
 
         MinecraftClient client = MinecraftClient.getInstance();
         if (client == null || client.player == null) return false;
-        if (!(crystal.getWorld() instanceof ClientWorld)) return false;
-        if (crystal.getWorld() != client.player.getWorld()) return false;
+        if (!(crystal.world instanceof ClientWorld)) return false;
+        if (crystal.world != client.player.world) return false;
         if (crystal.isRemoved() || !crystal.isAlive()) return false;
         if (!(amount > 0.0F)) return false;
 
@@ -95,7 +95,7 @@ public class CrystalHandler {
             while (it.hasNext()) {
                 Map.Entry<Entity, Integer> entry = it.next();
                 Entity entity = entry.getKey();
-                if (entity.isRemoved() || !entity.isAlive() || entity.getWorld() != client.world) {
+                if (entity.isRemoved() || !entity.isAlive() || entity.world != client.world) {
                     it.remove();
                     continue;
                 }
@@ -121,7 +121,7 @@ public class CrystalHandler {
             while (it.hasNext()) {
                 Map.Entry<Entity, Long> entry = it.next();
                 Entity entity = entry.getKey();
-                if (entity.isRemoved() || !entity.isAlive() || entity.getWorld() != client.world) {
+                if (entity.isRemoved() || !entity.isAlive() || entity.world != client.world) {
                     it.remove();
                     continue;
                 }
