@@ -36,7 +36,7 @@ public class CrystalHandler {
         ClientPlayerEntity player = client.player;
         Entity attacker = source.getAttacker();
         if (attacker == null || attacker != player) return false;
-        if (crystal.isInvulnerableTo(source)) return false;
+        if (((fr.solmey.clienthings.mixin.crystals.EntityAccessor) crystal).invokeIsAlwaysInvulnerableTo(source)) return false;
 
         double attackDamage = player.getAttributeValue(EntityAttributes.GENERIC_ATTACK_DAMAGE);
         if (!(attackDamage > 0.0D)) return false;
