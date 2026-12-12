@@ -23,7 +23,7 @@ public class UseItemOnPacket {
             MinecraftClient minecraft = MinecraftClient.getInstance();
             PlayerEntity player = minecraft.player;
             if (player == null) return;
-            World level = player.world;
+            World level = player.getEntityWorld();
             if (level == null) return;
             Hand hand = sPacket.getHand();
             ItemStack itemStack = player.getStackInHand(hand);

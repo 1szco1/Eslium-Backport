@@ -25,7 +25,7 @@ public class RespawnAnchorBlockMixin {
 
     @Inject(method = "onUse", at = @At("HEAD"))
     private void onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit, CallbackInfoReturnable<ActionResult> cir) {
-        if (!world.isClient) return;
+        if (!world.isClient()) return;
         if (JsonConfig.config == null || JsonConfig.config.anchors == null || !Boolean.TRUE.equals(JsonConfig.config.anchors.enabled)) return;
         if (!JsonConfig.shouldWork(JsonConfig.config.anchors.servers)) return;
 

@@ -22,7 +22,7 @@ public class TntBlockMixin {
     @Inject(method = "onUse", at = @At("HEAD"), cancellable = true)
     private void onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit, CallbackInfoReturnable<ActionResult> cir) {
         if (JsonConfig.config.interactables.enabled && JsonConfig.shouldWork(JsonConfig.config.interactables.servers)) {
-            if (world.isClient && world instanceof ClientWorld) {
+            if (world.isClient() && world instanceof ClientWorld) {
                 // Predict TNT ignition
                 TntEntity tnt = new TntEntity(world, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player);
                 ((ClientWorld) world).addEntity(tnt);

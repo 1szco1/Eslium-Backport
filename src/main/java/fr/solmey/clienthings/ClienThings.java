@@ -18,7 +18,7 @@ public class ClienThings implements ClientModInitializer {
         JsonConfig.loadConfig();
 
         openConfigKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.clienthings.open_config", InputUtil.Type.KEYSYM, InputUtil.UNKNOWN_KEY.getCode(), "category.clienthings"));
+                "key.clienthings.open_config", InputUtil.UNKNOWN_KEY.getCode(), net.minecraft.client.option.KeyBinding.Category.MISC));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openConfigKey.wasPressed()) {
@@ -39,7 +39,7 @@ public class ClienThings implements ClientModInitializer {
         }
         // The handler holds its own world reference. During a disconnect or dimension
         // change it can be cleared while mc.world is still set; applying packets then NPEs.
-        if (mc.getNetworkHandler().world != mc.world) return false;
+        if (mc.getNetworkHandler().getWorld() != mc.world) return false;
 
         return JsonConfig.config != null && Boolean.TRUE.equals(JsonConfig.config.enabled);
     }

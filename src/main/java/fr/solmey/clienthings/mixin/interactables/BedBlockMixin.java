@@ -24,7 +24,7 @@ public class BedBlockMixin {
                 // Normal bed behavior - client already predicts sleep
             } else {
                 // Predict explosion in Nether/End
-                if (world.isClient) {
+                if (world.isClient()) {
                     world.createExplosion(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 5.0F, net.minecraft.world.World.ExplosionSourceType.BLOCK);
                 }
             }
