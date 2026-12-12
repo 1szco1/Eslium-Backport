@@ -79,7 +79,7 @@ public class AnchorHandler {
 
         Vec3d cameraPos = camera.getCameraPosVec(tickDelta);
         Vec3d rotation = camera.getRotationVec(tickDelta);
-        double reach = client.interactionManager != null ? client.interactionManager.getReachDistance() : 4.5;
+        double reach = client.interactionManager != null ? client.interactionManager.getBlockInteractionRange() : 4.5;
         Vec3d reachVec = cameraPos.add(rotation.multiply(reach));
 
         HitResult currentHit = client.crosshairTarget;
