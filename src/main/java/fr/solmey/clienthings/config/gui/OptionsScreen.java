@@ -1,9 +1,9 @@
 package fr.solmey.clienthings.config.gui;
 
 import fr.solmey.clienthings.config.JsonConfig;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 
 import java.util.ArrayList;
@@ -128,10 +128,10 @@ public class OptionsScreen extends Screen {
     }
 
     @Override
-    public void render(MatrixStack matrices, int mouseX, int mouseY, float delta) {
-        this.renderBackground(matrices);
-        super.render(matrices, mouseX, mouseY, delta);
-        drawCenteredTextWithShadow(matrices, this.textRenderer, this.title, this.width / 2, 12, 0xFFFFFF);
+    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        this.renderBackground(context);
+        super.render(context, mouseX, mouseY, delta);
+        context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, 12, 0xFFFFFF);
 
         int top = listTop();
         int bottom = listBottom();
@@ -142,8 +142,8 @@ public class OptionsScreen extends Screen {
             int maxScroll = content - trackHeight;
             int thumbY = top + (maxScroll == 0 ? 0 : (int) ((trackHeight - thumbHeight) * (this.scroll / maxScroll)));
             int barX = this.width / 2 + panelWidth() / 2 + 4;
-            fill(matrices, barX, top, barX + 4, bottom, 0x40000000);
-            fill(matrices, barX, thumbY, barX + 4, thumbY + thumbHeight, 0xFFAAAAAA);
+            context.fill(barX, top, barX + 4, bottom, 0x40000000);
+            context.fill(barX, thumbY, barX + 4, thumbY + thumbHeight, 0xFFAAAAAA);
         }
     }
 

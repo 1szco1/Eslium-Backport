@@ -126,9 +126,9 @@ public class Entities {
         if (entity == null) return;
         MinecraftClient mc = MinecraftClient.getInstance();
         ClientPlayerEntity player = mc == null ? null : mc.player;
-        if (player != null && player.world instanceof ClientWorld) {
+        if (player != null && player.getWorld() instanceof ClientWorld) {
             entity.remove(net.minecraft.entity.Entity.RemovalReason.DISCARDED);
-            ((ClientWorld) player.world).removeEntity(entity.getId(), net.minecraft.entity.Entity.RemovalReason.DISCARDED);
+            ((ClientWorld) player.getWorld()).removeEntity(entity.getId(), net.minecraft.entity.Entity.RemovalReason.DISCARDED);
         }
 
         for (int i = 0; i < entities.length; i++) {
@@ -161,8 +161,8 @@ public class Entities {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc == null) return false;
         ClientPlayerEntity player = mc.player;
-        if (player == null || !(player.world instanceof ClientWorld)) return false;
-        ClientWorld clientWorld = (ClientWorld) player.world;
+        if (player == null || !(player.getWorld() instanceof ClientWorld)) return false;
+        ClientWorld clientWorld = (ClientWorld) player.getWorld();
 
         Entity entity = packet.getEntity(clientWorld);
         if (entity != null && packet.isPositionChanged() && has(entity, NOT_SYNCHRONISE)) {

@@ -58,9 +58,9 @@ public class MinecraftClientMixin {
     private void eslium$tickTAIL(CallbackInfo callback) {
         if (!ClienThings.shouldWork()) return;
         ClientPlayerEntity player = MinecraftClient.getInstance().player;
-        if (player == null || !(player.world instanceof ClientWorld)) return;
+        if (player == null || !(player.getWorld() instanceof ClientWorld)) return;
         if (!Data.hasPendingState()) return;
-        ClientWorld clientLevel = (ClientWorld) player.world;
+        ClientWorld clientLevel = (ClientWorld) player.getWorld();
 
         MixinMode.mixinMode = true;
         InteractionManager.showEntities();
