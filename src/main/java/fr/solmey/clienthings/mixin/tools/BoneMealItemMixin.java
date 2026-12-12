@@ -21,8 +21,9 @@ public class BoneMealItemMixin {
                 BlockState state = context.getWorld().getBlockState(context.getBlockPos());
                 if (state.getBlock() instanceof Fertilizable) {
                     // Bone meal growth is random - we can show particles but not predict exact growth
-                    ((ClientWorld) context.getWorld()).addParticle(
+                    ((ClientWorld) context.getWorld()).addParticleClient(
                         net.minecraft.particle.ParticleTypes.HAPPY_VILLAGER,
+                        true, false,
                         context.getBlockPos().getX() + 0.5,
                         context.getBlockPos().getY() + 1.0,
                         context.getBlockPos().getZ() + 0.5,

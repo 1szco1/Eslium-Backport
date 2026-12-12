@@ -15,11 +15,11 @@ public class Swap {
         if (player == null) return;
 
         PlayerInventory inventory = player.getInventory();
-        if (slot >= 0 && slot < inventory.main.size()) {
+        if (slot >= 0 && slot < inventory.getMainStacks().size()) {
             client.interactionManager.clickSlot(
                 player.playerScreenHandler.syncId,
                 slot,
-                player.getInventory().selectedSlot,
+                player.getInventory().getSelectedSlot(),
                 SlotActionType.SWAP,
                 player
             );

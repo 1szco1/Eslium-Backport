@@ -29,14 +29,14 @@ public class SimulatedInventory {
 
     public static void saveServerInventory(PlayerEntity player) {
         serverInventory.clear();
-        DefaultedList<ItemStack> items = player.getInventory().main;
+        DefaultedList<ItemStack> items = player.getInventory().getMainStacks();
         for (int i = 0; i < items.size(); i++) {
             serverInventory.add(items.get(i));
         }
     }
 
     private static void restoreServerInventory(PlayerEntity player) {
-        DefaultedList<ItemStack> items = player.getInventory().main;
+        DefaultedList<ItemStack> items = player.getInventory().getMainStacks();
         for (int i = 0; i < serverInventory.size() && i < items.size(); i++) {
             items.set(i, serverInventory.get(i));
         }
@@ -44,14 +44,14 @@ public class SimulatedInventory {
 
     private static void saveRealInventory(PlayerEntity player) {
         realInventory.clear();
-        DefaultedList<ItemStack> items = player.getInventory().main;
+        DefaultedList<ItemStack> items = player.getInventory().getMainStacks();
         for (int i = 0; i < items.size(); i++) {
             realInventory.add(items.get(i));
         }
     }
 
     private static void restoreRealInventory(PlayerEntity player) {
-        DefaultedList<ItemStack> items = player.getInventory().main;
+        DefaultedList<ItemStack> items = player.getInventory().getMainStacks();
         for (int i = 0; i < realInventory.size() && i < items.size(); i++) {
             items.set(i, realInventory.get(i));
         }

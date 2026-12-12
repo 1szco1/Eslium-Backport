@@ -20,7 +20,7 @@ public class PotionItemMixin {
                 // Predict potion effects client-side
                 net.minecraft.component.type.PotionContentsComponent contents = stack.get(net.minecraft.component.DataComponentTypes.POTION_CONTENTS);
                 if (contents != null) {
-                    contents.forEachEffect(effect -> user.addStatusEffect(new StatusEffectInstance(effect)));
+                    contents.forEachEffect(effect -> user.addStatusEffect(new StatusEffectInstance(effect)), 1.0F);
                 }
             }
         }
