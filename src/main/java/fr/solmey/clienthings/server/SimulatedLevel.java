@@ -38,7 +38,7 @@ public class SimulatedLevel {
         entity.setId(newEntityId());
         newEntities.add(entity);
 
-        clientWorld.addEntity(entity.getId(), entity);
+        clientWorld.addEntity(entity);
     }
 
     public static void tick(ClientWorld clientWorld) { // Tick server level
