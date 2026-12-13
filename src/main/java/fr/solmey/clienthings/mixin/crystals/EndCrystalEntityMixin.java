@@ -10,9 +10,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(EndCrystalEntity.class)
 public abstract class EndCrystalEntityMixin {
-    @Inject(method = "damage", at = @At("HEAD"), cancellable = true)
-    private void onDamage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
-        if (CrystalHandler.tryHit((EndCrystalEntity) (Object) this, source, amount)) {
+    @Inject(method = "clientDamage", at = @At("HEAD"), cancellable = true)
+    private void onDamage(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
+        if (CrystalHandler.tryHit((EndCrystalEntity) (Object) this, source, 1.0F)) {
             cir.setReturnValue(Boolean.TRUE);
         }
     }
