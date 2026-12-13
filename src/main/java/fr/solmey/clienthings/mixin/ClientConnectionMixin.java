@@ -14,7 +14,7 @@ import net.minecraft.network.Packet;
 public class ClientConnectionMixin {
 
     @Inject(
-        method = "send(Lnet/minecraft/network/packet/Packet;)V",
+        method = "send(Lnet/minecraft/network/Packet;)V",
         at = @At("TAIL")
     ) // When a packet is sent from the client
     private void eslium$send(
