@@ -13,7 +13,6 @@
     "anchors.GameRendererMixin",
     "anchors.WorldRendererMixin",
     "consumables.LivingEntityMixin",
-    "consumables.FoodComponentMixin",
     "consumables.PotionItemMixin",
     "crystals.EndCrystalEntityMixin",
     "crystals.EndCrystalItemMixin",
