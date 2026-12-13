@@ -37,7 +37,7 @@ public class CrossbowItemMixin {
                             : charged.getProjectiles().get(0);
                     proj = new FireworkRocketEntity(world, projectile, player);
                 } else {
-                    ArrowEntity arrow = new ArrowEntity(world, player, new ItemStack(Items.ARROW));
+                    ArrowEntity arrow = new ArrowEntity(world, player, new ItemStack(Items.ARROW), crossbow);
                     arrow.setDamage(2.0);
                     proj = arrow;
                 }
