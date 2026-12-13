@@ -1,6 +1,7 @@
 package fr.solmey.clienthings.mixin.interactables;
 
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.Hand;
 import fr.solmey.clienthings.config.JsonConfig;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.TntBlock;
