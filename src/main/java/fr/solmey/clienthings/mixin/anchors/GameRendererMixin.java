@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class GameRendererMixin {
     @Shadow @Final private MinecraftClient client;
 
-    @Inject(method = "updateTargetedEntity", at = @At("TAIL"))
+    @Inject(method = "updateCrosshairTarget", at = @At("TAIL"))
     private void onUpdateTargetedEntity(float tickDelta, CallbackInfo ci) {
         AnchorHandler.handleReInteract(this.client, tickDelta);
     }
