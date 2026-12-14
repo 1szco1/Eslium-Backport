@@ -31,6 +31,7 @@
     "system.ClientPlayerEntityMixin",
     "system.ClientPlayNetworkHandlerMixin",
     "system.MinecraftClientMixin",
+    "system.SoundSystemMixin",
     "weapons.crossbow.CrossbowItemMixin",
     "weapons.trident.PlayerEntityMixin",
     "weapons.trident.TridentItemMixin",
