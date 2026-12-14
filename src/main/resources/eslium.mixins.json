@@ -60,6 +60,7 @@
 
     "tools.BlockTransformerAccessor",
     "tools.ToolUseOnMixin",
+    "util.EntityAccessor",
     "tools.BoneMealItemMixin",
     "tools.BucketItemMixin",
     "tools.FlintAndSteelItemMixin",

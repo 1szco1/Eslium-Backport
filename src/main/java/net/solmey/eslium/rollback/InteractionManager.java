@@ -13,6 +13,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.world.entity.Entity;
+import net.solmey.eslium.mixin.util.EntityAccessor;
 import net.solmey.eslium.data.Data;
 
 public class InteractionManager {
@@ -43,7 +44,7 @@ public class InteractionManager {
         for (Entity entity : anticheatBypassEntities) {
             if (ids.contains(entity.getId()) && clientLevel.getEntity(entity.getId()) == null) {
                 clientLevel.addEntity(entity);
-                entity.removalReason = null;
+                ((EntityAccessor) entity).eslium$setRemovalReason(null);
             }
         }
         anticheatBypassEntities.clear();
