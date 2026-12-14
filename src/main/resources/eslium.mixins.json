@@ -7,7 +7,7 @@
     "anticheat.MinecraftMixin",
     "anticheat.ClientLevelMixin",
 
-    "anchors.GameRendererMixin",
+    "anchors.MinecraftPickMixin",
     "anchors.RespawnAnchorBlockMixin",
 
     "combat.BowItemMixin",
