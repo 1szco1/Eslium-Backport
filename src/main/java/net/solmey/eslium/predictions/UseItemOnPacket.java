@@ -23,7 +23,7 @@ public class UseItemOnPacket {
             if (player == null) return;
             Level level = player.level();
             if (level == null) return;
-            InteractionHand hand = sPacket.getHand();
+            InteractionHand hand = sPacket.hand();
             ItemStack itemStack = player.getItemInHand(hand);
 
             if (
@@ -32,7 +32,7 @@ public class UseItemOnPacket {
             ) return;
 
             if (itemStack.isItemEnabled(level.enabledFeatures())) {
-                BlockHitResult blockHit = sPacket.getHitResult();
+                BlockHitResult blockHit = sPacket.hitResult();
                 //Vec3 location = blockHit.getLocation();
                 BlockPos pos = blockHit.getBlockPos();
 

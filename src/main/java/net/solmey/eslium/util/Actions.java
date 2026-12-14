@@ -16,6 +16,6 @@ public class Actions {
             EntityHitResult entityHit = (EntityHitResult) client.hitResult;
             client.gameMode.attack(player, entityHit.getEntity());
         }
-        player.swing(InteractionHand.MAIN_HAND);
+        player.swing(InteractionHand.MAIN_HAND, player.getMainHandItem().getAttackAnimation(), false);
     }
 }
