@@ -4,11 +4,13 @@ import java.util.Optional;
 import java.util.Set;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import org.joml.Vector3f;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Camera;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
@@ -159,7 +161,7 @@ public class AnchorHandler {
         SubmitNodeCollector collector = context.submitNodeCollector();
         if (pose == null || collector == null) return;
 
-        Camera camera = Minecraft.getInstance().gameRenderer.mainCamera();
+        Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
         Vec3 cam = camera.position();
         int color = ARGB.colorFromFloat(1.0f, 0.7f, 0.2f, 0.9f);
         float lineWidth = 2.0f;
@@ -167,7 +169,15 @@ public class AnchorHandler {
         for (BlockPos pos : positions) {
             pose.pushPose();
             pose.translate(pos.getX() - cam.x, pos.getY() - cam.y, pos.getZ() - cam.z);
-            collector.submitShapeOutline(pose, Shapes.block(), RenderTypes.lines(), color, lineWidth, true);
+            VoxelShape shape = Shapes.block();
+            collector.submitCustomGeometry(pose, RenderTypes.lines(), (poseLast, builder) -> {
+                Vector3f normal = new Vector3f();
+                shape.forAllEdges((x1, y1, z1, x2, y2, z2) -> {
+                    normal.set((float) (x2 - x1), (float) (y2 - y1), (float) (z2 - z1)).normalize();
+                    builder.addVertex(poseLast, (float) x1, (float) y1, (float) z1).setColor(color).setNormal(normal.x(), normal.y(), normal.z()).setLineWidth(lineWidth);
+                    builder.addVertex(poseLast, (float) x2, (float) y2, (float) z2).setColor(color).setNormal(normal.x(), normal.y(), normal.z()).setLineWidth(lineWidth);
+                });
+            });
             pose.popPose();
         }
     }

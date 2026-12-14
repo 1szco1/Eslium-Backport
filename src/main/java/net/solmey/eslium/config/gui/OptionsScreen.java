@@ -89,7 +89,7 @@ public class OptionsScreen extends Screen {
 
     public void openScreen(Screen screen) {
         if (this.minecraft != null) {
-            this.minecraft.gui.setScreen(screen);
+            this.minecraft.setScreen(screen);
         }
     }
 
@@ -167,7 +167,7 @@ public class OptionsScreen extends Screen {
     @Override
     public void onClose() {
         if (this.minecraft != null) {
-            this.minecraft.gui.setScreen(this.parent);
+            this.minecraft.setScreen(this.parent);
         }
     }
 }

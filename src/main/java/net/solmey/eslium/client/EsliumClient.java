@@ -39,7 +39,7 @@ public class EsliumClient implements ClientModInitializer {
             CrystalHandler.tick();
 
             while (openConfigKey.consumeClick()) {
-                client.gui.setScreen(ConfigGui.create(client.gui.screen()));
+                client.setScreen(ConfigGui.create(client.screen));
             }
         });
 
