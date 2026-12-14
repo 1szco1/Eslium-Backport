@@ -6,10 +6,10 @@ import java.util.Set;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.ShapeRenderer;
+import net.minecraft.client.Camera;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -145,7 +145,7 @@ public class AnchorHandler {
         }
     }
 
-    public static void renderGhostAnchors(WorldRenderContext context) {
+    public static void renderGhostAnchors(LevelSubmitContext context) {
         if (context == null) return;
         if (ConfigManager.getConfig() == null || ConfigManager.getConfig().anchors == null
                 || !ConfigManager.getConfig().anchors.enabled) return;
@@ -155,19 +155,20 @@ public class AnchorHandler {
         Set<BlockPos> positions = AnchorBuffer.getInteractedPositions();
         if (positions.isEmpty()) return;
 
-        PoseStack pose = context.matrices();
-        MultiBufferSource consumers = context.consumers();
-        if (pose == null || consumers == null) return;
+        PoseStack pose = context.poseStack();
+        SubmitNodeCollector collector = context.submitNodeCollector();
+        if (pose == null || collector == null) return;
 
-        Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().position();
-        VertexConsumer vc = consumers.getBuffer(RenderTypes.LINES);
-        int color = ARGB.colorFromFloat(0.6f, 0.7f, 0.2f, 0.9f);
+        Camera camera = Minecraft.getInstance().gameRenderer.mainCamera();
+        Vec3 cam = camera.position();
+        int color = ARGB.colorFromFloat(1.0f, 0.7f, 0.2f, 0.9f);
         float lineWidth = 2.0f;
 
         for (BlockPos pos : positions) {
-            ShapeRenderer.renderShape(pose, vc, Shapes.block(),
-                    pos.getX() - cam.x, pos.getY() - cam.y, pos.getZ() - cam.z,
-                    color, lineWidth);
+            pose.pushPose();
+            pose.translate(pos.getX() - cam.x, pos.getY() - cam.y, pos.getZ() - cam.z);
+            collector.submitShapeOutline(pose, Shapes.block(), RenderTypes.lines(), color, lineWidth, true);
+            pose.popPose();
         }
     }
 }

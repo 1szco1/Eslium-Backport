@@ -58,13 +58,12 @@
     "throwables.SnowballItemMixin",
     "throwables.SplashPotionItemMixin",
 
-    "tools.AxeItemMixin",
+    "tools.BlockTransformerAccessor",
+    "tools.ToolUseOnMixin",
     "tools.BoneMealItemMixin",
     "tools.BucketItemMixin",
     "tools.FlintAndSteelItemMixin",
-    "tools.HoeItemMixin",
     "tools.ShearsItemMixin",
-    "tools.ShovelItemMixin",
 
     "weapons.crossbow.CrossbowItemMixin",
     "weapons.trident.PlayerEntityMixin",

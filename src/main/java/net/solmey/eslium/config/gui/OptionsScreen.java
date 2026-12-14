@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -89,7 +89,7 @@ public class OptionsScreen extends Screen {
 
     public void openScreen(Screen screen) {
         if (this.minecraft != null) {
-            this.minecraft.setScreen(screen);
+            this.minecraft.gui.setScreen(screen);
         }
     }
 
@@ -146,9 +146,9 @@ public class OptionsScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        super.render(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(this.font, this.title, this.width / 2, 12, 0xFFFFFF);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        graphics.centeredText(this.font, this.title, this.width / 2, 12, 0xFFFFFF);
 
         int top = listTop();
         int bottom = listBottom();
@@ -167,7 +167,7 @@ public class OptionsScreen extends Screen {
     @Override
     public void onClose() {
         if (this.minecraft != null) {
-            this.minecraft.setScreen(this.parent);
+            this.minecraft.gui.setScreen(this.parent);
         }
     }
 }

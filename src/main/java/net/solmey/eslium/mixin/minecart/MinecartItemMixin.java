@@ -65,7 +65,7 @@ public class MinecartItemMixin {
 
 		Vec3 spawnPos = new Vec3(pos.getX() + 0.5, pos.getY() + 0.0625 + offset, pos.getZ() + 0.5);
 		AbstractMinecart cart = AbstractMinecart.createMinecart(
-			level, spawnPos.x, spawnPos.y, spawnPos.z, minecartItem.type, EntitySpawnReason.DISPENSER, itemStack, context.getPlayer()
+			level, spawnPos.x, spawnPos.y, spawnPos.z, EntitySpawnReason.DISPENSER, itemStack, context.getPlayer()
 		);
 		if (cart == null) {
 			callbackInfoReturnable.setReturnValue(InteractionResult.FAIL);

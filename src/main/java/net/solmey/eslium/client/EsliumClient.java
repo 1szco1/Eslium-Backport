@@ -4,8 +4,8 @@ import com.mojang.blaze3d.platform.InputConstants;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 import net.solmey.eslium.config.ConfigManager;
@@ -27,9 +27,9 @@ public class EsliumClient implements ClientModInitializer {
             ConfigManager.initializeConfig();
         }
 
-        openConfigKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        openConfigKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key.eslium.open_config",
-            InputConstants.Type.KEYSYM,
+            InputConstants.Type.KEYBOARD,
             InputConstants.UNKNOWN.getValue(),
             CATEGORY
         ));
@@ -39,10 +39,10 @@ public class EsliumClient implements ClientModInitializer {
             CrystalHandler.tick();
 
             while (openConfigKey.consumeClick()) {
-                client.setScreen(ConfigGui.create(client.screen));
+                client.gui.setScreen(ConfigGui.create(client.gui.screen()));
             }
         });
 
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(AnchorHandler::renderGhostAnchors);
+        LevelRenderEvents.COLLECT_SUBMITS.register(AnchorHandler::renderGhostAnchors);
     }
 }

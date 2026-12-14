@@ -15,6 +15,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -30,7 +31,7 @@ public class SpawnEggItemMixin {
             if (world instanceof ClientLevel clientLevel) {
                 ItemStack stack = user.getItemInHand(hand);
                 SpawnEggItem item = (SpawnEggItem) (Object) this;
-                EntityType<?> type = item.getType(stack);
+                EntityType<?> type = TypedEntityData.getType(stack);
                 if (type != null) {
                     HitResult hit = user.pick(5.0D, 0.0F, false);
                     if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK) {
