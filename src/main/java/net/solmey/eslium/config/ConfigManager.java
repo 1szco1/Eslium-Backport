@@ -1,6 +1,5 @@
 package net.solmey.eslium.config;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -18,23 +17,7 @@ public class ConfigManager {
 
     private static Config config;
 
-    private static File configDir;
-    private static Path file;
-
-
     public static void initializeConfig() {
-        if (configDir == null) {
-            File serverRoot = new File(System.getProperty("user.dir"));
-
-            configDir = new File(serverRoot, "config");
-        }
-
-        file = configDir.toPath().resolve(Eslium.MOD_ID + ".json");
-
-        if (!configDir.exists()) {
-            configDir.mkdirs();
-        }
-
         loadConfig();
     }
 
@@ -43,6 +26,8 @@ public class ConfigManager {
     }
 
     private static void loadConfig() {
+        Path file = Eslium.getConfigDir().toPath().resolve("eslium.json");
+
         try {
             Files.createDirectories(file.getParent());
 
@@ -54,19 +39,69 @@ public class ConfigManager {
             else {
                 config = new Config();
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             e.printStackTrace();
             config = new Config();
         }
 
+        guard();
         saveConfig(config);
     }
 
+    private static void guard() {
+        if (config == null) config = new Config();
+
+        if (config.consumables == null) config.consumables = new Consumables();
+        if (config.cooldowns == null) config.cooldowns = new Cooldowns();
+        if (config.crystals == null) config.crystals = new Crystals();
+        if (config.elytras == null) config.elytras = new Elytras();
+        if (config.firework == null) config.firework = new Firework();
+        if (config.minecart == null) config.minecart = new Minecart();
+        if (config.pose == null) config.pose = new Pose();
+        if (config.swap == null) config.swap = new Swap();
+        if (config.weapons == null) config.weapons = new Weapons();
+        if (config.windcharge == null) config.windcharge = new Windcharge();
+        if (config.throwables == null) config.throwables = new Throwables();
+        if (config.placeables == null) config.placeables = new Placeables();
+        if (config.interactables == null) config.interactables = new Interactables();
+        if (config.tools == null) config.tools = new Tools();
+        if (config.combat == null) config.combat = new Combat();
+        if (config.redstone == null) config.redstone = new Redstone();
+        if (config.anchors == null) config.anchors = new Anchors();
+
+        if (config.crystals.servers == null) config.crystals.servers = new Servers();
+        if (config.crystals.autoDestroy == null) config.crystals.autoDestroy = new AutoDestroy();
+        if (config.minecart.servers == null) config.minecart.servers = new Servers();
+        if (config.anchors.servers == null) config.anchors.servers = new Servers();
+        if (config.consumables.servers == null) config.consumables.servers = new Servers();
+        if (config.cooldowns.servers == null) config.cooldowns.servers = new Servers();
+        if (config.elytras.servers == null) config.elytras.servers = new Servers();
+        if (config.firework.servers == null) config.firework.servers = new Servers();
+        if (config.pose.servers == null) config.pose.servers = new Servers();
+        if (config.swap.servers == null) config.swap.servers = new Servers();
+        if (config.weapons.servers == null) config.weapons.servers = new Servers();
+        if (config.windcharge.servers == null) config.windcharge.servers = new Servers();
+        if (config.throwables.servers == null) config.throwables.servers = new Servers();
+        if (config.placeables.servers == null) config.placeables.servers = new Servers();
+        if (config.interactables.servers == null) config.interactables.servers = new Servers();
+        if (config.tools.servers == null) config.tools.servers = new Servers();
+        if (config.combat.servers == null) config.combat.servers = new Servers();
+        if (config.redstone.servers == null) config.redstone.servers = new Servers();
+    }
+
     public static void saveConfig(Config config) {
+        Path file = Eslium.getConfigDir().toPath().resolve("eslium.json");
+
         try (var writer = Files.newBufferedWriter(file)) {
             GSON.toJson(config, writer);
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public static boolean shouldWork(Servers servers) {
+        if (config == null || !config.enabled) return false;
+        if (servers == null) return true;
+        return servers.any();
     }
 }
