@@ -4,6 +4,7 @@ public class Config {
     public Boolean enabled = true;
     public Boolean optout = false;
     public Boolean debug = false;
+    public Boolean suppressDoubles = true;
     public Boolean experimental = false;
     public Integer latencyMargin = 25;
     public Integer version = 1;
