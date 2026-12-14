@@ -1,7 +1,5 @@
 package net.solmey.eslium.rollback;
 
-import org.jetbrains.annotations.Nullable;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -13,7 +11,7 @@ import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 
 public class Rollback {
 
-    public static void rollback(Packet<ClientGamePacketListener> packet, @Nullable Packet<ClientGamePacketListener> realPacket) {
+    public static void rollback(Packet<ClientGamePacketListener> packet, Packet<ClientGamePacketListener> realPacket) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || !(player.level() instanceof ClientLevel clientLevel)) return;

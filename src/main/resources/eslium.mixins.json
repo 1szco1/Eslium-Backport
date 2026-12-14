@@ -59,12 +59,14 @@
     "throwables.SplashPotionItemMixin",
 
     "tools.AxeItemMixin",
+    "tools.HoeItemMixin",
+    "tools.ShovelItemMixin",
+    "util.EntityAccessor",
+    "minecart.MinecartItemAccessor",
     "tools.BoneMealItemMixin",
     "tools.BucketItemMixin",
     "tools.FlintAndSteelItemMixin",
-    "tools.HoeItemMixin",
     "tools.ShearsItemMixin",
-    "tools.ShovelItemMixin",
 
     "weapons.crossbow.CrossbowItemMixin",
     "weapons.trident.PlayerEntityMixin",

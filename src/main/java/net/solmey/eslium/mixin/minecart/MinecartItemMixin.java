@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.phys.Vec3;
 import net.solmey.eslium.Eslium;
+import net.solmey.eslium.mixin.minecart.MinecartItemAccessor;
 import net.solmey.eslium.config.ConfigManager;
 import net.solmey.eslium.server.MixinMode;
 import net.solmey.eslium.server.SimulatedLevel;
@@ -65,7 +66,7 @@ public class MinecartItemMixin {
 
 		Vec3 spawnPos = new Vec3(pos.getX() + 0.5, pos.getY() + 0.0625 + offset, pos.getZ() + 0.5);
 		AbstractMinecart cart = AbstractMinecart.createMinecart(
-			level, spawnPos.x, spawnPos.y, spawnPos.z, minecartItem.type, EntitySpawnReason.DISPENSER, itemStack, context.getPlayer()
+			level, spawnPos.x, spawnPos.y, spawnPos.z, ((MinecartItemAccessor) (Object) minecartItem).eslium$type(), EntitySpawnReason.DISPENSER, itemStack, context.getPlayer()
 		);
 		if (cart == null) {
 			callbackInfoReturnable.setReturnValue(InteractionResult.FAIL);

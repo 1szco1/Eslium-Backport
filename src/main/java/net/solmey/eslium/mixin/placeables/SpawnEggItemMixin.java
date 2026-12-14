@@ -30,7 +30,7 @@ public class SpawnEggItemMixin {
             if (world instanceof ClientLevel clientLevel) {
                 ItemStack stack = user.getItemInHand(hand);
                 SpawnEggItem item = (SpawnEggItem) (Object) this;
-                EntityType<?> type = item.getType(stack);
+                EntityType<?> type = SpawnEggItem.getType(stack);
                 if (type != null) {
                     HitResult hit = user.pick(5.0D, 0.0F, false);
                     if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK) {
