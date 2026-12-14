@@ -13,13 +13,20 @@
 	},
   "license": "${license}",
   "icon": "${icon}",
-  "environment": "*",
-  "entrypoints": {},
+  "environment": "client",
+  "entrypoints": {
+    "client": ["net.solmey.eslium.client.EsliumClient"],
+    "modmenu": ["net.solmey.eslium.config.ModMenuIntegration"]
+  },
   "mixins": ["${id}.mixins.json"],
   "depends": {
     "fabricloader": "${constraint_fabric_loader}",
     "minecraft": "${constraint_minecraft}",
-    "java": "${constraint_java}"
+    "java": "${constraint_java}",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "modmenu": "*"
   },
   "accessWidener": "${id}.accesswidener"
 }

@@ -7,13 +7,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.main.GameConfig;
-import net.solmey.eslium.config.ConfigManager;
+import net.solmey.eslium.Eslium;
 
 @Mixin(Minecraft.class)
 public class MinecraftMixin {
 
     @Inject(method = "<init>", at = @At("RETURN")) // When the game loads
     private void eslium$onInit(GameConfig gameConfig, CallbackInfo callback) {
-        ConfigManager.initializeConfig();
+        Eslium.commonInit();
     }
 }
