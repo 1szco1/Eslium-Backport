@@ -48,6 +48,7 @@
     "redstone.RepeaterBlockMixin",
 
     "system.ClientPacketListenerMixin",
+    "system.SoundEngineMixin",
 
     "throwables.EggItemMixin",
     "throwables.EnderPearlItemMixin",
