@@ -78,6 +78,7 @@ public class JsonConfig {
         if (config.enabled == null) config.enabled = true;
         if (config.optout == null) config.optout = false;
         if (config.debug == null) config.debug = false;
+        if (config.suppressDoubles == null) config.suppressDoubles = true;
         if (config.experimental == null) config.experimental = false;
         if (config.latencyMargin == null) config.latencyMargin = 25;
         if (config.safeMode == null) config.safeMode = false;
