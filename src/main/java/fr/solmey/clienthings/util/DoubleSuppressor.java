@@ -1,0 +1,24 @@
+package fr.solmey.clienthings.util;
+
+import net.minecraft.client.sound.SoundInstance;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/** Drops a sound that was already played at the same place with the same parameters a moment ago. */
+public final class DoubleSuppressor {
+    private static final long WINDOW_MS = 50L;
+    private static final Map<String, Long> RECENT = new HashMap<>();
+
+    private DoubleSuppressor() {}
+
+    public static boolean isDuplicate(SoundInstance sound) {
+        long now = System.currentTimeMillis();
+        if (RECENT.size() > 256) RECENT.values().removeIf(t -> now - t > WINDOW_MS);
+        String key = sound.getId() + "|" + sound.getCategory() + "|"
+                + Math.round(sound.getX() * 4) + "|" + Math.round(sound.getY() * 4) + "|" + Math.round(sound.getZ() * 4)
+                + "|" + sound.getVolume() + "|" + sound.getPitch();
+        Long last = RECENT.put(key, now);
+        return last != null && now - last <= WINDOW_MS;
+    }
+}
