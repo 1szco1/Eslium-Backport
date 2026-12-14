@@ -30,7 +30,7 @@ public class CrossbowItemMixin {
                 boolean firework = charged != null && charged.contains(Items.FIREWORK_ROCKET);
 
                 if (firework) {
-                    ItemStack projectile = charged.getItems().isEmpty() ? new ItemStack(Items.FIREWORK_ROCKET) : charged.getItems().get(0);
+                    ItemStack projectile = new ItemStack(Items.FIREWORK_ROCKET);
                     FireworkRocketEntity proj = new FireworkRocketEntity(clientLevel, projectile, shooter);
                     proj.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, speed, divergence);
                     int fakeId = Entities.getNextFakeId();
