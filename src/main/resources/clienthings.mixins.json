@@ -61,7 +61,6 @@
     "tools.ShearsItemMixin",
     "combat.BowItemMixin",
     "combat.FishingRodItemMixin",
-    "combat.ShieldItemMixin",
     "redstone.RedstoneWireBlockMixin",
     "redstone.RepeaterBlockMixin",
     "redstone.ComparatorBlockMixin"
