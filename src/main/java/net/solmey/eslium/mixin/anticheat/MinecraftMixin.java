@@ -21,11 +21,7 @@ public class MinecraftMixin {
     }
 
     @Inject(method = "render", at = @At("TAIL"))
-    private void eslium$renderFrameTAIl(
-        DeltaTracker deltaTracker,
-        boolean renderLevel,
-        CallbackInfo ci
-    ) {
+    private void eslium$renderFrameTAIl(CallbackInfo ci) {
         if (!Eslium.shouldWork()) return;
 
         InteractionManager.hideEntities();
