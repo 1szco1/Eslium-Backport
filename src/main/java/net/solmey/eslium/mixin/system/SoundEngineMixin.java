@@ -12,6 +12,14 @@ import net.solmey.eslium.util.DoubleSuppressor;
 
 @Mixin(SoundEngine.class)
 public class SoundEngineMixin {
+    @Inject(method = "play", at = @At("HEAD"), cancellable = true)
+    private void eslium$play(SoundInstance sound, CallbackInfo ci) {
+        if (ConfigManager.getConfig() != null && ConfigManager.getConfig().suppressDoubles
+                && DoubleSuppressor.isDuplicate(sound)) {
+            ci.cancel();
+        }
+    }
+
     @Inject(method = "playDelayed", at = @At("HEAD"), cancellable = true)
     private void eslium$playDelayed(SoundInstance sound, int delay, CallbackInfo ci) {
         if (ConfigManager.getConfig() != null && ConfigManager.getConfig().suppressDoubles
