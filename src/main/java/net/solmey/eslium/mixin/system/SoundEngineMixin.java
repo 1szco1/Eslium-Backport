@@ -4,6 +4,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundEngine;
@@ -13,10 +14,10 @@ import net.solmey.eslium.util.DoubleSuppressor;
 @Mixin(SoundEngine.class)
 public class SoundEngineMixin {
     @Inject(method = "play", at = @At("HEAD"), cancellable = true)
-    private void eslium$play(SoundInstance sound, CallbackInfo ci) {
+    private void eslium$play(SoundInstance sound, CallbackInfoReturnable<SoundEngine.PlayResult> cir) {
         if (ConfigManager.getConfig() != null && ConfigManager.getConfig().suppressDoubles
                 && DoubleSuppressor.isDuplicate(sound)) {
-            ci.cancel();
+            cir.setReturnValue(SoundEngine.PlayResult.NOT_STARTED);
         }
     }
 
