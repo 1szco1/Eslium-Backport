@@ -10,7 +10,6 @@
         "anticheat.ClientWorldMixin",
         "rollback.ClientPlayNetworkHandlerMixin",
         "anchors.GameRendererMixin",
-        "anchors.WorldRendererMixin",
         "consumables.LivingEntityMixin",
         "consumables.ChorusFruitItemMixin",
         "consumables.PotionItemMixin",
