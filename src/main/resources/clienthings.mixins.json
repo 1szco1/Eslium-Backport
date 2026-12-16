@@ -9,7 +9,6 @@
         "anticheat.ClientWorldMixin",
         "anticheat.MinecraftMixin",
         "rollback.ClientPlayNetworkHandlerMixin",
-        "consumables.LivingEntityMixin",
         "consumables.ChorusFruitItemMixin",
         "consumables.PotionItemMixin",
         "consumables.EnchantedGoldenAppleItemMixin",
