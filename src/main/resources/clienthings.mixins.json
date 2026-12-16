@@ -23,7 +23,6 @@
         "firework.FireworkEntityMixin",
         "minecarts.MinecartEntityMixin",
         "minecarts.MinecartItemMixin",
-        "optout.ClientPlayNetworkHandlerMixin",
         "system.ClientPlayNetworkHandlerMixin",
         "system.MinecraftClientMixin",
         "system.SoundSystemMixin",
@@ -45,7 +44,6 @@
         "tools.ShovelItemMixin",
         "tools.AxeItemMixin",
         "tools.BoneMealItemMixin",
-        "tools.ShearsItemMixin",
         "combat.FishingRodItemMixin",
         "entity.EntityAccessor"
     ],
