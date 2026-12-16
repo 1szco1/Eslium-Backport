@@ -40,14 +40,10 @@ public class Data {
     }
 
     public static void extractPackets(Multimap<Long, Packet<ClientGamePacketListener>> multimap) {
-        Multimap<Long, Packet<ClientGamePacketListener>> tempMultimap = ArrayListMultimap.create();
-        tempMultimap.putAll(multimap);
-
+        if (multimap.isEmpty()) return;
+        List<Map.Entry<Long, Packet<ClientGamePacketListener>>> entries = new ArrayList<>(multimap.entries());
         multimap.clear();
-
-        Iterator<Map.Entry<Long, Packet<ClientGamePacketListener>>> iterator = tempMultimap.entries().iterator();
-        while (iterator.hasNext()) {
-            Map.Entry<Long, Packet<ClientGamePacketListener>> entry = iterator.next();
+        for (Map.Entry<Long, Packet<ClientGamePacketListener>> entry : entries) {
             extractPacket(multimap, entry.getKey(), entry.getValue());
         }
     }
