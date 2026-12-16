@@ -24,7 +24,6 @@
         "firework.FireworkEntityMixin",
         "minecarts.MinecartEntityMixin",
         "minecarts.MinecartItemMixin",
-        "optout.ClientPlayNetworkHandlerMixin",
         "system.ClientPlayNetworkHandlerMixin",
         "system.MinecraftClientMixin",
         "system.SoundSystemMixin",
