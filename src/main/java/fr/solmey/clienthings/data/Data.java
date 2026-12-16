@@ -36,16 +36,8 @@ public class Data {
     }
 
     public static void extractPackets(Multimap<Long, Packet<?>> multimap) {
-        Multimap<Long, Packet<?>> tempMultimap = ArrayListMultimap.create();
-        tempMultimap.putAll(multimap);
-
-        multimap.clear();
-
-        Iterator<Map.Entry<Long, Packet<?>>> iterator = tempMultimap.entries().iterator();
-        while (iterator.hasNext()) {
-            Map.Entry<Long, Packet<?>> entry = iterator.next();
-            extractPacket(multimap, entry.getKey(), entry.getValue());
-        }
+        if (multimap.isEmpty()) return;
+        // 1.16.5 has no bundle packets; nothing to expand, avoid a full copy.
     }
 
     private static void extractPacket(Multimap<Long, Packet<?>> multimap, long timestamp, Packet<?> packet) {
