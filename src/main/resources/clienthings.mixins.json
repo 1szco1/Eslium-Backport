@@ -40,7 +40,6 @@
         "placeables.ArmorStandItemMixin",
         "placeables.ItemFrameItemMixin",
         "placeables.SignItemMixin",
-        "interactables.BedBlockMixin",
         "interactables.TntBlockMixin",
         "tools.FlintAndSteelItemMixin",
         "tools.HoeItemMixin",
