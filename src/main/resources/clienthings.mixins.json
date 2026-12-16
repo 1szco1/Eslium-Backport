@@ -8,7 +8,6 @@
         "MinecraftClientMixin",
         "entity.EntityAccessor",
         "anticheat.ClientWorldMixin",
-        "anticheat.MinecraftMixin",
         "rollback.ClientPlayNetworkHandlerMixin",
         "anchors.GameRendererMixin",
         "anchors.WorldRendererMixin",
