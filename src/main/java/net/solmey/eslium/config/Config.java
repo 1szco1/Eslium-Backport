@@ -6,6 +6,7 @@ public class Config {
     public boolean optout = false;
     public boolean debug = false;
     public boolean suppressDoubles = true;
+    public boolean mipmapFix = false;
     public boolean experimental = false;
     public int latencyMargin = 25;
     public int version = 1;
