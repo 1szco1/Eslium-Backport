@@ -1,86 +1,70 @@
 {
-  "required": true,
-  "minVersion": "0.8",
-  "package": "${group}.mixin",
-  "compatibilityLevel": "JAVA_${java_target}",
-  "mixins": [
-    "anticheat.MinecraftMixin",
-    "anticheat.ClientLevelMixin",
-
-    "anchors.MinecraftPickMixin",
-    "anchors.RespawnAnchorBlockMixin",
-
-    "combat.BowItemMixin",
-    "combat.FishingRodItemMixin",
-
-    "consumables.EnchantedGoldenAppleItemMixin",
-    "consumables.LivingEntityMixin",
-    "consumables.PotionItemMixin",
-
-    "crystal.EndCrystalItemMixin",
-    "crystals.EndCrystalEntityMixin",
-    "crystals.EntityMixin",
-    "crystals.PlayerEntityMixin",
-
-    "entrypoint.MinecraftMixin",
-
-    "firework.FireworkRocketEntityMixin",
-    "firework.FireworkRocketItemMixin",
-
-    "interactables.ButtonBlockMixin",
-    "interactables.DoorBlockMixin",
-    "interactables.DragonEggBlockMixin",
-    "interactables.LeverBlockMixin",
-    "interactables.TntBlockMixin",
-
-    "minecart.MinecartItemMixin",
-    "minecarts.MinecartEntityMixin",
-
-    "optout.ClientPlayNetworkHandlerMixin",
-    "optout.ServerPlayNetworkHandlerMixin",
-
-    "placeables.ArmorStandItemMixin",
-    "placeables.ItemFrameItemMixin",
-    "placeables.SignItemMixin",
-    "placeables.SpawnEggItemMixin",
-
-    "redstone.ComparatorBlockMixin",
-    "redstone.RepeaterBlockMixin",
-
-    "system.ClientPacketListenerMixin",
-    "system.SoundEngineMixin",
-
-    "throwables.EggItemMixin",
-    "throwables.EnderPearlItemMixin",
-    "throwables.ExperienceBottleItemMixin",
-    "throwables.EyeOfEnderItemMixin",
-    "throwables.LingeringPotionItemMixin",
-    "throwables.SnowballItemMixin",
-    "throwables.SplashPotionItemMixin",
-
-    "tools.BlockTransformerAccessor",
-    "tools.ToolUseOnMixin",
-    "util.EntityAccessor",
-    "tools.BoneMealItemMixin",
-    "tools.BucketItemMixin",
-    "tools.FlintAndSteelItemMixin",
-    "tools.ShearsItemMixin",
-
-    "weapons.crossbow.CrossbowItemMixin",
-    "weapons.trident.PlayerEntityMixin",
-    "weapons.trident.TridentItemMixin",
-
-    "windcharge.WindChargeItemMixin",
-
-    "ClientPacketListenerMixin",
-    "ConnectionMixin",
-    "MinecraftMixin",
-    "PingDebugMonitorMixin"
-  ],
-  "injectors": {
-    "defaultRequire": 1
-  },
-  "overwrites": {
-    "requireAnnotations": true
-  }
+    "required": true,
+    "minVersion": "0.8",
+    "package": "${group}.mixin",
+    "compatibilityLevel": "JAVA_${java_target}",
+    "mixins": [
+        "anticheat.MinecraftMixin",
+        "anticheat.ClientLevelMixin",
+        "anchors.MinecraftPickMixin",
+        "anchors.RespawnAnchorBlockMixin",
+        "combat.BowItemMixin",
+        "combat.FishingRodItemMixin",
+        "consumables.EnchantedGoldenAppleItemMixin",
+        "consumables.LivingEntityMixin",
+        "consumables.PotionItemMixin",
+        "crystal.EndCrystalItemMixin",
+        "crystals.EndCrystalEntityMixin",
+        "crystals.EntityMixin",
+        "crystals.PlayerEntityMixin",
+        "entrypoint.MinecraftMixin",
+        "firework.FireworkRocketEntityMixin",
+        "firework.FireworkRocketItemMixin",
+        "interactables.ButtonBlockMixin",
+        "interactables.DoorBlockMixin",
+        "interactables.DragonEggBlockMixin",
+        "interactables.LeverBlockMixin",
+        "interactables.TntBlockMixin",
+        "minecart.MinecartItemMixin",
+        "minecarts.MinecartEntityMixin",
+        "optout.ClientPlayNetworkHandlerMixin",
+        "optout.ServerPlayNetworkHandlerMixin",
+        "placeables.ArmorStandItemMixin",
+        "placeables.ItemFrameItemMixin",
+        "placeables.SignItemMixin",
+        "placeables.SpawnEggItemMixin",
+        "redstone.ComparatorBlockMixin",
+        "redstone.RepeaterBlockMixin",
+        "system.ClientPacketListenerMixin",
+        "system.SoundEngineMixin",
+        "throwables.EggItemMixin",
+        "throwables.EnderPearlItemMixin",
+        "throwables.ExperienceBottleItemMixin",
+        "throwables.EyeOfEnderItemMixin",
+        "throwables.LingeringPotionItemMixin",
+        "throwables.SnowballItemMixin",
+        "throwables.SplashPotionItemMixin",
+        "tools.BlockTransformerAccessor",
+        "tools.ToolUseOnMixin",
+        "util.EntityAccessor",
+        "tools.BoneMealItemMixin",
+        "tools.BucketItemMixin",
+        "tools.FlintAndSteelItemMixin",
+        "tools.ShearsItemMixin",
+        "weapons.crossbow.CrossbowItemMixin",
+        "weapons.trident.PlayerEntityMixin",
+        "weapons.trident.TridentItemMixin",
+        "windcharge.WindChargeItemMixin",
+        "ClientPacketListenerMixin",
+        "ConnectionMixin",
+        "MinecraftMixin",
+        "PingDebugMonitorMixin",
+        "system.SpriteContentsMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "overwrites": {
+        "requireAnnotations": true
+    }
 }
