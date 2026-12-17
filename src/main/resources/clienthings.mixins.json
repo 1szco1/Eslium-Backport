@@ -51,7 +51,8 @@
         "tools.AxeItemMixin",
         "tools.BoneMealItemMixin",
         "tools.ShearsItemMixin",
-        "combat.FishingRodItemMixin"
+        "combat.FishingRodItemMixin",
+        "system.SpriteContentsMixin"
     ],
     "server": [],
     "injectors": {
