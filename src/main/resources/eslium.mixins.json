@@ -60,8 +60,7 @@
         "ClientPacketListenerMixin",
         "ConnectionMixin",
         "MinecraftMixin",
-        "PingDebugMonitorMixin",
-        "system.SpriteContentsMixin"
+        "PingDebugMonitorMixin"
     ],
     "injectors": {
         "defaultRequire": 1
