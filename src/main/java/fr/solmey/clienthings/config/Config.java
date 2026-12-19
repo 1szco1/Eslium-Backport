@@ -2,13 +2,8 @@ package fr.solmey.clienthings.config;
 
 public class Config {
     public Boolean enabled = true;
-    public Boolean optout = false;
     public Boolean debug = false;
     public Boolean suppressDoubles = true;
-    public Boolean experimental = false;
-    public Integer latencyMargin = 25;
-    public Integer version = 1;
-    public Boolean safeMode = false;
     public Integer simulatedDesync = 100;
     public Consumables consumables = new Consumables();
     public Cooldowns cooldowns = new Cooldowns();
