@@ -3,13 +3,9 @@ package net.solmey.eslium.config;
 public class Config {
 
     public boolean enabled = true;
-    public boolean optout = false;
     public boolean debug = false;
     public boolean suppressDoubles = true;
-    public boolean experimental = false;
-    public int latencyMargin = 25;
     public int version = 1;
-    public boolean safeMode = false;
     public int simulatedDesync = 100;
 
     public Consumables consumables = new Consumables();

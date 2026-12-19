@@ -103,12 +103,8 @@ public final class ConfigGui {
     private static OptionsScreen general(OptionsScreen parent, Config config) {
         OptionsScreen screen = new OptionsScreen(Component.literal("General"), parent);
         screen.addToggle("Mod enabled", () -> config.enabled, v -> config.enabled = v);
-        screen.addToggle("Opt out", () -> config.optout, v -> config.optout = v);
         screen.addToggle("Debug", () -> config.debug, v -> config.debug = v);
         screen.addToggle("Suppress doubles", () -> config.suppressDoubles, v -> config.suppressDoubles = v);
-        screen.addToggle("Experimental", () -> config.experimental, v -> config.experimental = v);
-        screen.addToggle("Safe mode", () -> config.safeMode, v -> config.safeMode = v);
-        screen.addInt("Latency margin (ms)", () -> config.latencyMargin, v -> config.latencyMargin = v, 0, 500);
         screen.addAction("Reset latency estimate", LatencyEstimator::reset);
         screen.addAction("Reload config", ConfigManager::initializeConfig);
         screen.addAction("Save config", () -> ConfigManager.saveConfig(ConfigManager.getConfig()));
