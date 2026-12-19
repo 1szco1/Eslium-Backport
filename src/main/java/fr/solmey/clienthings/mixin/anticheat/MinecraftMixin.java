@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import fr.solmey.clienthings.ClienThings;
 import fr.solmey.clienthings.rollback.InteractionManager;
 import net.minecraft.client.render.GameRenderer;
+import net.minecraft.client.render.RenderTickCounter;
 
 @Mixin(GameRenderer.class)
 public class MinecraftMixin {
@@ -15,8 +16,7 @@ public class MinecraftMixin {
     // pick is inside render for the outlines on blocks too
     @Inject(method = "render", at = @At("HEAD"))
     private void eslium$renderFrameHEAD(
-        float tickDelta,
-        long startTime,
+        RenderTickCounter tickCounter,
         boolean tick,
         CallbackInfo ci
     ) {
@@ -27,8 +27,7 @@ public class MinecraftMixin {
 
     @Inject(method = "render", at = @At("TAIL"))
     private void eslium$renderFrameTAIL(
-        float tickDelta,
-        long startTime,
+        RenderTickCounter tickCounter,
         boolean tick,
         CallbackInfo ci
     ) {
