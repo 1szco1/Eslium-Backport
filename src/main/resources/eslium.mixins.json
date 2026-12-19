@@ -27,8 +27,6 @@
         "interactables.TntBlockMixin",
         "minecart.MinecartItemMixin",
         "minecarts.MinecartEntityMixin",
-        "optout.ClientPlayNetworkHandlerMixin",
-        "optout.ServerPlayNetworkHandlerMixin",
         "placeables.ArmorStandItemMixin",
         "placeables.ItemFrameItemMixin",
         "placeables.SignItemMixin",
