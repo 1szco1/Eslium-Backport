@@ -8,6 +8,8 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
@@ -41,8 +43,12 @@ public class RespawnAnchorBlockMixin {
 
         int currentCharges = state.get(RespawnAnchorBlock.CHARGES);
 
-        // Server plays the charge sound; do not predict a duplicate here.
+        // Immediate glowstone charge sound feedback
         if (isGlowstoneInteraction) {
+            if (currentCharges < 4 && Boolean.TRUE.equals(JsonConfig.config.anchors.glowstoneSound)) {
+                world.playSound(player, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                        SoundEvents.BLOCK_RESPAWN_ANCHOR_CHARGE, SoundCategory.BLOCKS, 1.0F, 1.0F);
+            }
             return;
         }
 

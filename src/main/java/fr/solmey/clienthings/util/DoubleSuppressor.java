@@ -32,12 +32,13 @@ public final class DoubleSuppressor {
 
     private static long key(SoundInstance sound) {
         long h = 1469598103934665603L;
-        // Value-based ID and no pitch/volume so equal sound events with random pitch still collapse.
-        h = (h ^ sound.getId().hashCode()) * 1099511628211L;
+        h = (h ^ System.identityHashCode(sound.getId())) * 1099511628211L;
         h = (h ^ sound.getCategory().ordinal()) * 1099511628211L;
         h = (h ^ Math.round(sound.getX() * 4.0D)) * 1099511628211L;
         h = (h ^ Math.round(sound.getY() * 4.0D)) * 1099511628211L;
         h = (h ^ Math.round(sound.getZ() * 4.0D)) * 1099511628211L;
+        h = (h ^ Float.floatToIntBits(sound.getVolume())) * 1099511628211L;
+        h = (h ^ Float.floatToIntBits(sound.getPitch())) * 1099511628211L;
         return h == 0L ? 1L : h;
     }
 }
