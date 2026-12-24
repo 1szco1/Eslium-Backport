@@ -133,7 +133,6 @@ public final class ConfigGui {
         screen.addToggle("Enabled", () -> config.anchors.enabled, v -> config.anchors.enabled = v);
         addServers(screen, config.anchors.servers);
         screen.addInt("Max time (ms)", () -> config.anchors.maxTime, v -> config.anchors.maxTime = v, 0, 20000);
-        screen.addToggle("Glowstone sound", () -> config.anchors.glowstoneSound, v -> config.anchors.glowstoneSound = v);
         screen.addToggle("Client explosion", () -> config.anchors.clientExplosion, v -> config.anchors.clientExplosion = v);
         screen.addToggle("Re-interact", () -> config.anchors.reInteract, v -> config.anchors.reInteract = v);
         screen.addToggle("Ghost anchor", () -> config.anchors.ghostAnchor, v -> config.anchors.ghostAnchor = v);

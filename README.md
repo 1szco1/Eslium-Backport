@@ -156,7 +156,6 @@ Every prediction section shares the same base options:
     "enabled": true,
     "servers": { "CUSTOM": true, "MODDED": true, "PLUGIN": true, "VANILLA": true },
     "maxTime": 3000,
-    "glowstoneSound": true,
     "clientExplosion": true,
     "reInteract": true,
     "ghostAnchor": true
@@ -192,7 +191,6 @@ All sections below share `enabled`, `servers`, and (where shown) `maxTime` / `ma
     - `enabled` / `maxTime`
 
 - `anchors`
-  - `glowstoneSound` - play the charge sound client-side
   - `clientExplosion` - show the detonation explosion client-side
   - `reInteract` - allow re-interacting with the anchor before the server confirms
   - `ghostAnchor` - hide a stale (ghost) anchor block
